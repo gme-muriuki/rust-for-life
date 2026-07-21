@@ -1,0 +1,10 @@
+{
+	"title": "A journal in a sequence",
+	"description": "A sequenced project update.",
+	"publishedAt": "2026-07-21",
+	"status": "published",
+	"kind": "project-journal",
+	"topics": ["rust"],
+	"series": "quwait-journal",
+	"featured": false
+}

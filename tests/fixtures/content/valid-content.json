@@ -1,0 +1,45 @@
+{
+	"writing": {
+		"title": "A reviewed design essay",
+		"description": "A concise public description.",
+		"publishedAt": "2026-07-21",
+		"status": "published",
+		"kind": "design-essay",
+		"topics": ["rust", "design"],
+		"project": "quwait",
+		"featured": true,
+		"toc": true,
+		"heroTreatment": "orbit"
+	},
+	"project": {
+		"id": "quwait",
+		"name": "quwait",
+		"slug": "quwait",
+		"summary": "A reviewed summary.",
+		"question": "What is being investigated?",
+		"maturity": "exploration",
+		"status": "active",
+		"repository": "https://github.com/gme-muriuki/quwait",
+		"topics": ["rust"],
+		"featured": true,
+		"built": ["A reviewed artifact."],
+		"evidence": ["A reviewed observation."],
+		"openQuestions": ["A remaining question."]
+	},
+	"contribution": {
+		"id": "symposium",
+		"repository": "tokio-rs/symposium",
+		"role": "Contributor",
+		"summary": "Reviewed repository context.",
+		"topics": ["rust"],
+		"startedAt": "2025-01-01",
+		"featuredPullRequests": [42]
+	},
+	"page": {
+		"title": "Now",
+		"description": "Current focus and active questions.",
+		"page": "now",
+		"status": "published",
+		"asOf": "2026-07-21"
+	}
+}
