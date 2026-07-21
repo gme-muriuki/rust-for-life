@@ -13,9 +13,9 @@ Build the approved portfolio as a host-independent static site that makes James'
 
 - Implement one task at a time and keep the site buildable at every commit boundary.
 - Use Node.js 24 already installed in the workspace; Astro 7 requires Node.js 22.12 or newer and an even-numbered release.
-- On this Windows host, use `npm.cmd` and `npx.cmd` because PowerShell script execution blocks `npm.ps1` and `npx.ps1`.
+- On this Windows host, use `pnpm.cmd` because PowerShell script execution blocks `pnpm.ps1`.
 - Install Astro locally. Do not depend on a global Astro installation.
-- Use the latest compatible patch versions recorded in `package-lock.json`; do not use floating CDN dependencies.
+- Use the latest compatible patch versions recorded in `pnpm-lock.yaml`; do not use floating CDN dependencies.
 - Write unit tests before implementation for data transformations and failure behavior. Add browser tests alongside each user-visible slice.
 - Do not invent biographical claims, project guarantees, contribution outcomes, or publication history. Keep unapproved copy as drafts excluded from production.
 - Do not create analytics or hosting accounts, incur charges, or publish the site without James's explicit approval.
@@ -42,7 +42,7 @@ This precondition affects version history only. It does not authorize deleting o
 **Files**
 
 - Create: `package.json`
-- Create: `package-lock.json`
+- Create: `pnpm-lock.yaml`
 - Create: `astro.config.mjs`
 - Create: `tsconfig.json`
 - Create: `src/env.d.ts`
@@ -56,11 +56,11 @@ This precondition affects version history only. It does not authorize deleting o
 1. Bootstrap a minimal Astro project in the existing directory without creating a nested project or a second Git repository:
 
    ```powershell
-   npm.cmd init --yes
-   npm.cmd install astro
-   npx.cmd astro add tailwind --yes
-   npx.cmd astro add mdx --yes
-   npx.cmd astro add sitemap --yes
+   pnpm.cmd init --init-type module
+   pnpm.cmd add astro
+   pnpm.cmd exec astro add tailwind --yes
+   pnpm.cmd exec astro add mdx --yes
+   pnpm.cmd exec astro add sitemap --yes
    ```
 
 2. Confirm Tailwind 4 uses the official `@tailwindcss/vite` plugin produced by `astro add tailwind`, not the legacy `@astrojs/tailwind` integration.
@@ -72,9 +72,9 @@ This precondition affects version history only. It does not authorize deleting o
 **Verify**
 
 ```powershell
-npm.cmd install
-npm.cmd run check
-npm.cmd run build
+pnpm.cmd install
+pnpm.cmd run check
+pnpm.cmd run build
 ```
 
 Expected: type checking succeeds and `dist/index.html`, robots, and sitemap output are generated without runtime JavaScript.
@@ -82,7 +82,7 @@ Expected: type checking succeeds and `dist/index.html`, robots, and sitemap outp
 **Commit**
 
 ```powershell
-git add -- package.json package-lock.json astro.config.mjs tsconfig.json src public .gitignore
+git add -- package.json pnpm-lock.yaml astro.config.mjs tsconfig.json src public .gitignore
 git commit -m "build: scaffold Astro portfolio"
 ```
 
@@ -96,7 +96,7 @@ git commit -m "build: scaffold Astro portfolio"
 - Create: `tests/e2e/home.spec.ts`
 - Create: `tests/e2e/accessibility.ts`
 - Modify: `package.json`
-- Modify: `package-lock.json`
+- Modify: `pnpm-lock.yaml`
 
 **Steps**
 
@@ -109,9 +109,9 @@ git commit -m "build: scaffold Astro portfolio"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit
-npm.cmd run build
-npm.cmd run test:e2e
+pnpm.cmd run test:unit
+pnpm.cmd run build
+pnpm.cmd run test:e2e
 ```
 
 Expected: the unit test passes; the deliberately forward-looking home assertion fails for the documented reason only.
@@ -151,10 +151,10 @@ Commit the harness after Task 3 turns the browser test green, so the branch is n
 **Verify**
 
 ```powershell
-npm.cmd run check
-npm.cmd run test:unit
-npm.cmd run build
-npm.cmd run test:e2e -- home.spec.ts
+pnpm.cmd run check
+pnpm.cmd run test:unit
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- home.spec.ts
 ```
 
 Expected: all tests pass, the page has no horizontal overflow at 360 px, and disabling JavaScript leaves navigation and all content usable.
@@ -162,7 +162,7 @@ Expected: all tests pass, the page has no horizontal overflow at 360 px, and dis
 **Commit**
 
 ```powershell
-git add -- src tests package.json package-lock.json vitest.config.ts playwright.config.ts
+git add -- src tests package.json pnpm-lock.yaml vitest.config.ts playwright.config.ts
 git commit -m "feat: establish portfolio shell and visual system"
 ```
 
@@ -195,9 +195,9 @@ git commit -m "feat: establish portfolio shell and visual system"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- content
-npm.cmd run check
-npm.cmd run build
+pnpm.cmd run test:unit -- content
+pnpm.cmd run check
+pnpm.cmd run build
 ```
 
 Expected: valid fixtures pass; each invalid fixture fails with the expected reason; no draft route appears in `dist`.
@@ -236,9 +236,9 @@ git commit -m "feat: add validated portfolio content model"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit
-npm.cmd run build
-npm.cmd run test:e2e -- essay.spec.ts
+pnpm.cmd run test:unit
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- essay.spec.ts
 ```
 
 Expected: the fixture essay renders correctly, drafts do not generate routes, and all reading content remains available with JavaScript disabled.
@@ -276,9 +276,9 @@ git commit -m "feat: add long-form Rust reading experience"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- content-queries
-npm.cmd run build
-npm.cmd run test:e2e -- writing-index.spec.ts
+pnpm.cmd run test:unit -- content-queries
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- writing-index.spec.ts
 ```
 
 Expected: filtering and archives work with JavaScript disabled, unknown tags return the branded 404, and ordering is stable.
@@ -312,9 +312,9 @@ git commit -m "feat: add layered writing library"
 **Verify**
 
 ```powershell
-npm.cmd run check
-npm.cmd run build
-npm.cmd run test:e2e -- editorial-pages.spec.ts
+pnpm.cmd run check
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- editorial-pages.spec.ts
 ```
 
 Expected: both routes render from collections, portrait layout does not shift after load, and the Now date is visible and machine-readable.
@@ -350,9 +350,9 @@ git commit -m "feat: add About and Now narratives"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- project-language
-npm.cmd run build
-npm.cmd run test:e2e -- projects.spec.ts
+pnpm.cmd run test:unit -- project-language
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- projects.spec.ts
 ```
 
 Expected: every visible claim comes from reviewed content, maturity has text in addition to color, and all repository links are direct.
@@ -392,9 +392,9 @@ git commit -m "feat: present projects as technical investigations"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- github
-npm.cmd run sync:github:check
-npm.cmd run build
+pnpm.cmd run test:unit -- github
+pnpm.cmd run sync:github:check
+pnpm.cmd run build
 ```
 
 Expected: all failure branches are deterministic, the build works offline with valid cache, and no runtime browser request reaches GitHub.
@@ -402,7 +402,7 @@ Expected: all failure branches are deterministic, the build works offline with v
 **Commit**
 
 ```powershell
-git add -- scripts/sync-github.ts src/lib/github src/data/github tests package.json package-lock.json .gitignore
+git add -- scripts/sync-github.ts src/lib/github src/data/github tests package.json pnpm-lock.yaml .gitignore
 git commit -m "feat: add resilient GitHub contribution sync"
 ```
 
@@ -430,9 +430,9 @@ git commit -m "feat: add resilient GitHub contribution sync"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- status-badge
-npm.cmd run build
-npm.cmd run test:e2e -- open-source.spec.ts
+pnpm.cmd run test:unit -- status-badge
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- open-source.spec.ts
 ```
 
 Expected: status is truthful and accessible, cached verification is visible, and the page matches the accepted interaction baseline at mobile and desktop widths.
@@ -471,9 +471,9 @@ git commit -m "feat: add verifiable open-source contribution record"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- seo
-npm.cmd run build
-npm.cmd run test:integration
+pnpm.cmd run test:unit -- seo
+pnpm.cmd run build
+pnpm.cmd run test:integration
 ```
 
 Expected: every public route has one canonical URL, valid description metadata, RSS discovery, and no broken internal links.
@@ -481,7 +481,7 @@ Expected: every public route has one canonical URL, valid description metadata, 
 **Commit**
 
 ```powershell
-git add -- src/components/global/SeoHead.astro src/pages/rss.xml.ts src/pages/404.astro src/lib/seo.ts src/layouts/BaseLayout.astro astro.config.mjs public tests package.json package-lock.json
+git add -- src/components/global/SeoHead.astro src/pages/rss.xml.ts src/pages/404.astro src/lib/seo.ts src/layouts/BaseLayout.astro astro.config.mjs public tests package.json pnpm-lock.yaml
 git commit -m "feat: add portfolio discovery metadata and feeds"
 ```
 
@@ -510,9 +510,9 @@ git commit -m "feat: add portfolio discovery metadata and feeds"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- share-kit
-npm.cmd run build
-npm.cmd run test:integration -- social-card
+pnpm.cmd run test:unit -- share-kit
+pnpm.cmd run build
+pnpm.cmd run test:integration -- social-card
 ```
 
 Expected: every published writing item has an image and share-kit entry; no external post or account action occurs.
@@ -520,7 +520,7 @@ Expected: every published writing item has an image and share-kit entry; no exte
 **Commit**
 
 ```powershell
-git add -- src/pages/og src/lib/social scripts/generate-share-kit.ts public/social tests package.json package-lock.json
+git add -- src/pages/og src/lib/social scripts/generate-share-kit.ts public/social tests package.json pnpm-lock.yaml
 git commit -m "feat: generate social cards and editorial share kits"
 ```
 
@@ -548,9 +548,9 @@ git commit -m "feat: generate social cards and editorial share kits"
 **Verify**
 
 ```powershell
-npm.cmd run test:unit -- analytics
-npm.cmd run build
-npm.cmd run test:e2e -- analytics.spec.ts
+pnpm.cmd run test:unit -- analytics
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- analytics.spec.ts
 ```
 
 Expected: no analytics request occurs without configuration; configured events contain only the allowlisted fields; site behavior is unchanged when analytics is blocked.
@@ -587,8 +587,8 @@ git commit -m "feat: add privacy-preserving analytics adapter"
 **Verify**
 
 ```powershell
-npm.cmd run build
-npm.cmd run test:e2e -- style-proof.spec.ts
+pnpm.cmd run build
+pnpm.cmd run test:e2e -- style-proof.spec.ts
 ```
 
 Expected: no font license ambiguity, no significant text reflow, responsive images are dimensioned, and James signs off the actual assets.
@@ -626,7 +626,7 @@ git commit -m "feat: finalize portfolio typography and portraits"
 **Verify**
 
 ```powershell
-npm.cmd run verify
+pnpm.cmd run verify
 ```
 
 Expected: type, unit, integration, browser, accessibility, visual, link, feed, and performance gates all pass against the production build.
@@ -634,7 +634,7 @@ Expected: type, unit, integration, browser, accessibility, visual, link, feed, a
 **Commit**
 
 ```powershell
-git add -- tests lighthouserc.json scripts/check-dist.ts package.json package-lock.json playwright.config.ts docs/launch/accessibility-review.md
+git add -- tests lighthouserc.json scripts/check-dist.ts package.json pnpm-lock.yaml playwright.config.ts docs/launch/accessibility-review.md
 git commit -m "test: enforce portfolio quality contract"
 ```
 
@@ -654,7 +654,7 @@ git commit -m "test: enforce portfolio quality contract"
 
 **Steps**
 
-1. Add CI with pinned major actions, npm cache, `npm ci`, production build, unit/integration/browser tests, and artifact upload.
+1. Add CI with pinned major actions, pnpm cache, `pnpm install --frozen-lockfile`, production build, unit/integration/browser tests, and artifact upload.
 2. Exercise GitHub sync's cached fallback in CI without exposing a token to pull-request builds.
 3. Compare static hosts on preview deployments, custom domain, redirects, privacy analytics compatibility, and cost. Ask James to approve the provider before adding provider-specific files or creating an account.
 4. Configure the approved production origin, canonical URLs, robots sitemap link, favicon, and web manifest.
@@ -665,8 +665,8 @@ git commit -m "test: enforce portfolio quality contract"
 **Verify**
 
 ```powershell
-npm.cmd ci
-npm.cmd run verify
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd run verify
 git status --short
 ```
 
