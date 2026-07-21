@@ -1,0 +1,45 @@
+@theme {
+	--color-parchment-50: #fffaf0;
+	--color-parchment-100: #f4eee1;
+	--color-parchment-200: #e7dcc8;
+	--color-charcoal-700: #46403a;
+	--color-charcoal-900: #292521;
+	--color-oxide-500: #a64b2a;
+	--color-oxide-700: #74321e;
+	--color-forest-600: #35604a;
+	--color-cobalt-600: #315f9b;
+	--color-clay-500: #986f5d;
+
+	--font-display: "Bahnschrift", "Aptos Display", "Arial Narrow", sans-serif;
+	--font-sans: "Aptos", "Segoe UI", system-ui, sans-serif;
+	--font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+	--text-display: clamp(3.4rem, 11vw, 8.5rem);
+	--text-heading: clamp(2rem, 5vw, 4.5rem);
+	--text-subheading: clamp(1.35rem, 2.8vw, 2rem);
+	--text-body: clamp(1rem, 0.94rem + 0.25vw, 1.14rem);
+
+	--spacing-gutter: clamp(1rem, 4vw, 4.5rem);
+	--spacing-section: clamp(5rem, 12vw, 10rem);
+	--container-shell: 76rem;
+	--container-reading: 42rem;
+	--radius-card: 0.25rem;
+	--shadow-paper: 0 1.5rem 4rem rgb(41 37 33 / 0.08);
+}
+
+:root {
+	--paper: var(--color-parchment-100);
+	--paper-bright: var(--color-parchment-50);
+	--ink: var(--color-charcoal-900);
+	--ink-muted: var(--color-charcoal-700);
+	--rule: rgb(41 37 33 / 0.18);
+	--oxide: var(--color-oxide-500);
+	--oxide-deep: var(--color-oxide-700);
+	--forest: var(--color-forest-600);
+	--cobalt: var(--color-cobalt-600);
+	--clay: var(--color-clay-500);
+	--layout-shell: var(--container-shell);
+	--reading-measure: var(--container-reading);
+	--page-gutter: var(--spacing-gutter);
+	--section-space: var(--spacing-section);
+}

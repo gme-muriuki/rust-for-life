@@ -1,52 +1,161 @@
 ---
-import '../styles/global.css';
-
-const title = 'James Muriuki — Rust developer';
-const description =
-	'A portfolio for Rust systems, developer tooling, open-source contributions, and design reasoning.';
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
-		<meta name="theme-color" content="#f4eee1" />
-		<link rel="canonical" href={canonicalUrl} />
-		<title>{title}</title>
-	</head>
-	<body>
-		<a class="skip-link" href="#main-content">Skip to content</a>
-
-		<header class="border-b border-stone-900/10">
-			<div class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 lg:px-8">
-				<a class="font-semibold tracking-tight" href="/" aria-label="James Muriuki home">
-					James Muriuki
-				</a>
-				<span class="text-sm text-stone-600">Portfolio foundation</span>
+<BaseLayout>
+	<section class="hero" aria-labelledby="home-title">
+		<div class="site-shell hero__grid">
+			<div data-reveal="1">
+				<p class="eyebrow">Rust systems / design reasoning</p>
+				<h1 id="home-title">James<br />Muriuki</h1>
+				<p class="hero__statement">
+					<strong>I build Rust systems</strong> and document the decisions that make them understandable.
+				</p>
+				<p class="hero__note">
+					This portfolio is being assembled in public. Technical and biographical claims appear only after
+					they have been reviewed.
+				</p>
 			</div>
-		</header>
 
-		<main id="main-content" class="mx-auto w-full max-w-6xl px-6 py-24 lg:px-8 lg:py-36" tabindex="-1">
-			<p class="mb-5 font-mono text-xs font-semibold tracking-[0.16em] text-stone-600 uppercase">
-				Rust developer portfolio
-			</p>
-			<h1 class="max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-6xl">
-				A place for Rust systems, design reasoning, and work in progress.
-			</h1>
-			<p class="mt-8 max-w-2xl text-lg leading-8 text-stone-700">
-				The structure is taking shape. Published work will arrive through reviewed, validated content—not
-				placeholder claims.
-			</p>
-		</main>
-
-		<footer class="border-t border-stone-900/10">
-			<div class="mx-auto w-full max-w-6xl px-6 py-8 text-sm text-stone-600 lg:px-8">
-				Foundation in progress. Content follows after review.
+			<div class="portrait-placeholder" data-reveal="2">
+				<span>Portrait pending sign-off</span>
 			</div>
-		</footer>
-	</body>
-</html>
+		</div>
+	</section>
+
+	<section class="home-section" id="now" aria-labelledby="focus-title">
+		<div class="site-shell">
+			<div class="section-heading">
+				<div>
+					<p class="section-index">01 / Current focus</p>
+					<h2 id="focus-title">A durable place for work in progress.</h2>
+				</div>
+				<p class="section-heading__note">
+					The first pass is about structure: a fast static site, an honest publishing workflow, and room to
+					show how understanding changes over time.
+				</p>
+			</div>
+
+			<div class="focus-grid">
+				<article class="focus-card focus-card--active" data-reveal="2">
+					<p class="status-label status-label--active">Active</p>
+					<h3>Building the publishing foundation</h3>
+					<p>Design tokens, accessible navigation, and the home-page shell are the current implementation slice.</p>
+				</article>
+				<article class="focus-card focus-card--question" data-reveal="3">
+					<p class="status-label status-label--open">Open question</p>
+					<h3>How should a portfolio preserve changing understanding?</h3>
+					<p>The content model will treat revisions and unresolved questions as evidence, not editorial debris.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="home-section" id="writing" aria-labelledby="writing-title">
+		<div class="site-shell">
+			<div class="section-heading">
+				<div>
+					<p class="section-index">02 / Writing</p>
+					<h2 id="writing-title">Reasoning before polish.</h2>
+				</div>
+				<p class="section-heading__note">
+					Long-form design essays and shorter field notes will share the same reviewed publishing pipeline.
+				</p>
+			</div>
+
+			<div class="writing-grid">
+				<article class="editorial-card editorial-card--feature">
+					<p class="status-label">Editorial queue</p>
+					<h3>Featured essay arrives after technical review.</h3>
+					<p>The first investigation remains private until its claims, examples, and open questions are checked.</p>
+				</article>
+				<div>
+					<p class="status-label">Recent notes</p>
+					<ul class="notes-list">
+						<li>
+							<span>Field note</span>
+							<strong>The notebook is intentionally quiet.</strong>
+							<span>Entries appear here only after review.</span>
+						</li>
+						<li>
+							<span>Project journal</span>
+							<strong>Build decisions will remain traceable.</strong>
+							<span>Journal publishing begins with the content layer.</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="home-section" id="projects" aria-labelledby="project-title">
+		<div class="site-shell">
+			<div class="section-heading">
+				<div>
+					<p class="section-index">03 / Selected project</p>
+					<h2 id="project-title">Projects presented as investigations.</h2>
+				</div>
+				<p class="section-heading__note">
+					No generic skill grid and no readiness claims: each case study will connect a question to code,
+					evidence, tradeoffs, and what remains unresolved.
+				</p>
+			</div>
+
+			<div class="project-grid">
+				<article class="project-card">
+					<div class="project-card__visual" aria-hidden="true"></div>
+					<div class="project-card__content">
+						<p class="project-card__name">quwait / investigation queued</p>
+						<h3>The flagship case study is in preparation.</h3>
+						<p>Repository evidence and technical claims will be reviewed before the investigation is published.</p>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="home-section" aria-labelledby="contribution-title">
+		<div class="site-shell">
+			<div class="section-heading">
+				<div>
+					<p class="section-index">04 / Open source</p>
+					<h2 id="contribution-title">Contribution history, with context.</h2>
+				</div>
+				<p class="section-heading__note">
+					The record will distinguish merged, open, and closed work and explain the problem behind each
+					change. Nothing is inferred from raw counts.
+				</p>
+			</div>
+
+			<div class="contribution-grid">
+				<article class="contribution-card">
+					<p class="status-label">Data source pending</p>
+					<h3>Verified upstream work will appear after GitHub sync.</h3>
+					<p>The local cache and editorial review flow are scheduled before any public contribution entries.</p>
+				</article>
+				<article class="contribution-card">
+					<p class="status-label status-label--open">Design principle</p>
+					<h3>Status is not the whole story.</h3>
+					<p>Each entry will preserve outcome, review context, and the work that remains useful even when unmerged.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="closing-section" id="about" aria-labelledby="closing-title">
+		<div class="site-shell closing-section__grid">
+			<div>
+				<p class="section-index">05 / Continue</p>
+				<h2 id="closing-title">Follow the work as the record grows.</h2>
+			</div>
+			<ul class="closing-links">
+				<li><a href="/about/">About</a></li>
+				<li><a href="/now/">Now</a></li>
+				<li><a href="/writing/">All writing</a></li>
+				<li><a href="/projects/">Projects</a></li>
+				<li><a href={SITE.githubUrl}>GitHub <span aria-hidden="true">↗</span></a></li>
+			</ul>
+		</div>
+	</section>
+</BaseLayout>

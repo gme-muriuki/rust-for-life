@@ -1,0 +1,38 @@
+---
+import BorrowMark from '../brand/BorrowMark.astro';
+import { PRIMARY_NAVIGATION, SITE } from '../../lib/site';
+
+interface Props {
+	pathname: string;
+}
+
+const { pathname } = Astro.props;
+const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+---
+
+<header class="site-header">
+	<div class="site-shell site-header__inner">
+		<a class="site-identity" href="/" aria-label={`${SITE.name} home`}>
+			<BorrowMark class="site-identity__mark" />
+			<span class="site-identity__name">{SITE.name}</span>
+		</a>
+
+		<nav class="primary-navigation" aria-label="Primary navigation">
+			<ul>
+				{
+					PRIMARY_NAVIGATION.map((item) => (
+						<li>
+							<a
+								class="primary-navigation__link"
+								href={item.href}
+								aria-current={normalizedPath.startsWith(item.href) ? 'page' : undefined}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>

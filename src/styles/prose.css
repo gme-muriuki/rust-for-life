@@ -1,0 +1,19 @@
+.prose {
+	max-width: var(--reading-measure);
+	font-size: var(--text-body);
+	line-height: 1.75;
+}
+
+.prose > * + * {
+	margin-block-start: 1.25em;
+}
+
+.prose a {
+	color: var(--oxide-deep);
+	text-decoration-thickness: 0.08em;
+}
+
+.prose code {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}

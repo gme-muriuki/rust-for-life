@@ -11,6 +11,7 @@
     "dev": "astro dev --background",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:test": "astro preview --host 127.0.0.1 --port 4322",
     "check": "astro check",
     "test": "pnpm run test:unit && pnpm run test:e2e",
     "test:unit": "vitest run",
@@ -29,6 +30,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "typescript": "^5.9.3"
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.61.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
   }
 }
