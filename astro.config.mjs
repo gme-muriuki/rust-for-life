@@ -2,34 +2,38 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { defineConfig, fontProviders } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'astro/config';
+
+const DEFAULT_SITE_URL = 'https://portfolio.local';
+
+function getSiteUrl(value = process.env.SITE_URL) {
+	let site;
+
+	try {
+		site = new URL(value ?? DEFAULT_SITE_URL);
+	} catch {
+		throw new Error('SITE_URL must be a valid absolute URL.');
+	}
+
+	if (site.protocol !== 'https:') {
+		throw new Error('SITE_URL must use HTTPS.');
+	}
+
+	if (site.username || site.password || site.search || site.hash) {
+		throw new Error('SITE_URL must not contain credentials, a query, or a fragment.');
+	}
+
+	return site.href;
+}
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: getSiteUrl(),
+	output: 'static',
+	trailingSlash: 'always',
 	integrations: [mdx(), sitemap()],
-	fonts: [
-		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
-		},
-	],
+	vite: {
+		plugins: [tailwindcss()],
+	},
 });
