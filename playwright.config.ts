@@ -23,6 +23,9 @@ export default defineConfig({
 	],
 	webServer: {
 		command: 'pnpm run build && pnpm run preview:test',
+		env: {
+			CONTENT_PREVIEW_DRAFTS: 'true',
+		},
 		url: baseURL,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120_000,

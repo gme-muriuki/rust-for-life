@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import ProseLayout from '../../layouts/ProseLayout.astro';
+import { getPublishedWriting } from '../../lib/content/queries';
+import { validateContentModel } from '../../lib/content/relationships';
+
+export async function getStaticPaths() {
+	const [writing, projects] = await Promise.all([
+		getCollection('writing'),
+		getCollection('projects'),
+	]);
+	validateContentModel({ writing, projects });
+
+	const includeDrafts = import.meta.env.DEV || process.env.CONTENT_PREVIEW_DRAFTS === 'true';
+	const visibleWriting = includeDrafts ? writing : getPublishedWriting(writing);
+
+	return visibleWriting.map((entry) => {
+		const seriesEntries = entry.data.series
+			? visibleWriting
+					.filter(({ data }) => data.series === entry.data.series)
+					.toSorted(
+						(left, right) =>
+							(left.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) -
+								(right.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) ||
+							left.id.localeCompare(right.id),
+					)
+			: [];
+		const seriesIndex = seriesEntries.findIndex(({ id }) => id === entry.id);
+		const toLink = (candidate: CollectionEntry<'writing'> | undefined) =>
+			candidate
+				? { href: `/writing/${candidate.id}/`, title: candidate.data.title }
+				: undefined;
+
+		return {
+			params: { slug: entry.id },
+			props: {
+				entry,
+				previous: toLink(seriesEntries[seriesIndex - 1]),
+				next: toLink(seriesEntries[seriesIndex + 1]),
+			},
+		};
+	});
+}
+
+interface Props {
+	entry: CollectionEntry<'writing'>;
+	previous?: { href: string; title: string };
+	next?: { href: string; title: string };
+}
+
+const { entry, previous, next } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ProseLayout entry={entry} headings={headings} previous={previous} next={next}>
+	<Content />
+</ProseLayout>

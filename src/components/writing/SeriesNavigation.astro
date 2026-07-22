@@ -1,0 +1,35 @@
+---
+interface SeriesLink {
+	href: string;
+	title: string;
+}
+
+interface Props {
+	previous?: SeriesLink;
+	next?: SeriesLink;
+}
+
+const { previous, next } = Astro.props;
+---
+
+{
+	(previous || next) && (
+		<nav class="series-navigation" aria-label="More in this series">
+			<p>Continue this series</p>
+			<div class="series-navigation__links">
+				{previous && (
+					<a href={previous.href} rel="prev">
+						<span>Previous</span>
+						<strong>{previous.title}</strong>
+					</a>
+				)}
+				{next && (
+					<a href={next.href} rel="next">
+						<span>Next</span>
+						<strong>{next.title}</strong>
+					</a>
+				)}
+			</div>
+		</nav>
+	)
+}

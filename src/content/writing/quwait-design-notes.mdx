@@ -1,0 +1,57 @@
+---
+title: Designing the quwait case study as evidence
+description: A draft framework for explaining a Rust investigation without outrunning its evidence.
+publishedAt: 2026-07-21
+status: draft
+kind: design-essay
+topics:
+  - rust
+  - design
+featured: false
+toc: true
+revisionNote: Draft for author review. Technical claims and repository-specific examples are intentionally withheld.
+heroTreatment: orbit
+---
+
+## Evidence before conclusion
+
+A useful case study should let a reader distinguish what was built, what was observed, and what remains uncertain. This draft establishes that editorial structure before making claims about quwait itself.
+
+> A project page earns trust by showing the path from question to evidence, not by replacing that path with a maturity label.
+
+### A small model for evidence
+
+The following Rust is illustrative. It is not presented as code from the quwait repository.
+
+```rust
+pub enum Evidence<T> {
+    Observed(T),
+    Reproduced(T),
+    Unresolved { question: String },
+}
+```
+
+| Record | What it should answer |
+| --- | --- |
+| Question | Why was the investigation started? |
+| Artifact | What can a reader inspect directly? |
+| Evidence | Which observations can be reproduced? |
+| Open question | Where is the current boundary of understanding? |
+
+A diagnostic name can be honest without being short. Even `quwait_state_transition_observation_that_remains_unverified_across_runtime_boundaries` must stay readable without widening the page.
+
+## Revision is part of the record
+
+Later revisions should identify what changed and why. The goal is not to make early reasoning look final; it is to make the evolution of that reasoning legible.
+
+Each substantive claim should point toward a reproducible observation or be labelled as an open question.[^evidence]
+
+## Questions still open
+
+- Which repository examples best support the final explanation?
+- Which measurements can be reproduced without private context?
+- Which claims need narrower language before publication?
+
+This draft stays outside the production build until those questions and the final copy are reviewed by James.
+
+[^evidence]: This editorial rule describes the intended case-study method, not a verified property of the repository.
