@@ -1,4 +1,5 @@
 ---
+import SeoHead from '../components/global/SeoHead.astro';
 import SiteFooter from '../components/global/SiteFooter.astro';
 import SiteHeader from '../components/global/SiteHeader.astro';
 import SkipLink from '../components/global/SkipLink.astro';
@@ -8,31 +9,24 @@ import '../styles/global.css';
 interface Props {
 	title?: string;
 	description?: string;
+	type?: 'website' | 'article';
+	noIndex?: boolean;
+	canonicalPath?: string;
 }
 
-const { title, description = SITE.description } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.name}` : SITE.title;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const { title, description = SITE.description, type, noIndex = false, canonicalPath } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
-		<meta name="theme-color" content="#f4eee1" />
-		<link rel="canonical" href={canonicalUrl} />
-
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content={SITE.name} />
-		<meta property="og:title" content={pageTitle} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonicalUrl} />
-		<meta name="twitter:card" content="summary" />
-
-		<title>{pageTitle}</title>
+		<SeoHead
+			title={title}
+			description={description}
+			type={type}
+			noIndex={noIndex}
+			canonicalPath={canonicalPath}
+		/>
 	</head>
 	<body>
 		<SkipLink />

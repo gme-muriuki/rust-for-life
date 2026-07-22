@@ -15,8 +15,10 @@
     "check": "astro check",
     "sync:github": "node --experimental-strip-types scripts/sync-github.ts",
     "sync:github:check": "node --experimental-strip-types scripts/sync-github.ts --check",
+    "check:links": "node --experimental-strip-types scripts/check-dist.ts",
     "test": "pnpm run test:unit && pnpm run test:e2e",
     "test:unit": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:e2e": "playwright test",
     "verify": "pnpm run check && pnpm run test && pnpm run build",
     "astro": "astro"
@@ -34,6 +36,7 @@
     "@astrojs/check": "^0.9.9",
     "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.61.1",
+    "fast-xml-parser": "5.10.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.10"
   }

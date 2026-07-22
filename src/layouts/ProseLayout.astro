@@ -17,7 +17,7 @@ interface Props {
 const { entry, headings, previous, next } = Astro.props;
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
+<BaseLayout title={entry.data.title} description={entry.data.description} type="article">
 	<article class="reading-shell">
 		<div class="site-shell reading-shell__inner">
 			<EssayHeader entry={entry} />
