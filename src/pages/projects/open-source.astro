@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import ContributionRepository from '../../components/contributions/ContributionRepository.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import pullRequestCacheValue from '../../data/github/pull-requests.json';
+import { parsePullRequestCache } from '../../lib/github/cache';
+
+const repositoryOrder = [
+	'symposium-dev/symposium',
+	'rust-lang/a-mir-formality',
+	'nikomatsakis/skill-tree',
+	'battery-pack-rs/battery-pack',
+	'symposium-dev/recommendations',
+];
+const contributions = (await getCollection('contributions')).toSorted(
+	(left, right) =>
+		repositoryOrder.indexOf(left.data.repository) - repositoryOrder.indexOf(right.data.repository),
+);
+const cache = parsePullRequestCache(pullRequestCacheValue);
+const pullRequestsByKey = new Map(
+	cache.pullRequests.map((pullRequest) => [
+		`${pullRequest.repository}#${pullRequest.number}`,
+		pullRequest,
+	]),
+);
+const getRepositoryPullRequests = (repository: (typeof contributions)[number]) =>
+	repository.data.featuredPullRequests.map((number) => {
+		const pullRequest = pullRequestsByKey.get(`${repository.data.repository}#${number}`);
+		if (!pullRequest) {
+			throw new Error(`Missing cached pull request ${repository.data.repository}#${number}.`);
+		}
+		return pullRequest;
+	});
+const verifiedDate = new Intl.DateTimeFormat('en', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(new Date(cache.verifiedAt));
+---
+
+<BaseLayout
+	title="Open-source contributions"
+	description="A repository-led record of verified upstream pull requests, their outcomes, and the context behind the work."
+>
+	<header class="contributions-hero">
+		<div class="site-shell contributions-hero__grid">
+			<div>
+				<p class="eyebrow">Open source / verified upstream record</p>
+				<h1>Upstream work, with context</h1>
+			</div>
+			<div class="contributions-hero__context">
+				<p>
+					This record groups selected pull requests by repository so the work remains connected to
+					its technical setting. Outcomes are factual; summaries are curated.
+				</p>
+				<p class="contributions-verified">
+					Last verified <time datetime={cache.verifiedAt} data-verification-date>{verifiedDate}</time>
+				</p>
+			</div>
+		</div>
+	</header>
+
+	<div class="site-shell contributions-index">
+		<nav class="project-switcher" aria-label="Project views">
+			<a href="/projects/">Personal projects</a>
+			<a href="/projects/open-source/" aria-current="page">Open source</a>
+		</nav>
+
+		<div class="contributions-index__list">
+			{
+				contributions.map((repository, index) => (
+					<ContributionRepository
+						repository={repository}
+						pullRequests={getRepositoryPullRequests(repository)}
+						index={index + 1}
+					/>
+				))
+			}
+		</div>
+	</div>
+</BaseLayout>

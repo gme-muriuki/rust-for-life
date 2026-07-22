@@ -46,20 +46,19 @@
 	text-transform: uppercase;
 }
 
-.project-switcher a,
-.project-switcher span {
+.project-switcher a {
 	padding: 0.65rem 0.8rem;
 	border: 1px solid var(--rule);
 }
 
 .project-switcher a {
-	background: var(--ink);
-	color: var(--paper-bright);
 	text-decoration: none;
 }
 
-.project-switcher span {
-	color: var(--ink-muted);
+.project-switcher a:hover,
+.project-switcher a[aria-current="page"] {
+	background: var(--ink);
+	color: var(--paper-bright);
 }
 
 .projects-index__list {

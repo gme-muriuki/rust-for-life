@@ -1,0 +1,37 @@
+---
+import type { CachedPullRequest } from '../../lib/github/normalize';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+	pullRequest: CachedPullRequest;
+}
+
+const { pullRequest } = Astro.props;
+const outcomeDate =
+	pullRequest.outcome === 'merged'
+		? pullRequest.mergedAt
+		: pullRequest.outcome === 'closed'
+			? pullRequest.closedAt
+			: pullRequest.updatedAt;
+const displayDate = new Intl.DateTimeFormat('en', {
+	day: 'numeric',
+	month: 'short',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(new Date(outcomeDate ?? pullRequest.updatedAt));
+---
+
+<li class="pull-request-row">
+	<StatusBadge outcome={pullRequest.outcome} />
+	<a
+		class="pull-request-row__link"
+		href={pullRequest.url}
+		target="_blank"
+		rel="noreferrer"
+	>
+		<span class="pull-request-row__number">#{pullRequest.number}</span>
+		<span>{pullRequest.title.trim()}</span>
+		<span class="pull-request-row__arrow" aria-hidden="true">↗</span>
+	</a>
+	<time datetime={outcomeDate ?? pullRequest.updatedAt}>{displayDate}</time>
+</li>

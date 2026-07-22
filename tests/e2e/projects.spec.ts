@@ -42,8 +42,10 @@ test('flagship project exposes evidence, boundaries, and related draft writing',
 		quwait.getByRole('link', { name: 'Designing the quwait case study as evidence' }),
 	).toHaveAttribute('href', '/writing/quwait-design-notes/');
 	await expect(page.getByText('No production guarantees.', { exact: true })).toHaveCount(0);
-	await expect(page.getByRole('link', { name: 'Open source' })).toHaveCount(0);
-	await expect(page.getByText('Open source record in preparation')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Open source' })).toHaveAttribute(
+		'href',
+		'/projects/open-source/',
+	);
 });
 
 test('home selected project comes from the featured project query', async ({ page }) => {

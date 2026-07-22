@@ -4,6 +4,7 @@
 @import "./writing.css";
 @import "./editorial.css";
 @import "./projects.css";
+@import "./contributions.css";
 @import "./motion.css";
 
 @layer base {

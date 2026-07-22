@@ -1,0 +1,19 @@
+---
+import type { PullRequestOutcome } from '../../lib/github/normalize';
+import { getContributionStatus } from '../../lib/contributions/status';
+
+interface Props {
+	outcome: PullRequestOutcome;
+}
+
+const { outcome } = Astro.props;
+const status = getContributionStatus(outcome);
+---
+
+<span
+	class:list={['contribution-status', `contribution-status--${status.colorToken}`]}
+	data-color-token={status.colorToken}
+>
+	<span class="contribution-status__icon" aria-hidden="true">{status.icon}</span>
+	<span>{status.label}</span>
+</span>

@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { CachedPullRequest } from '../../lib/github/normalize';
+import PullRequestRow from './PullRequestRow.astro';
+
+interface Props {
+	repository: CollectionEntry<'contributions'>;
+	pullRequests: CachedPullRequest[];
+	index: number;
+}
+
+const { repository, pullRequests, index } = Astro.props;
+const initialPullRequests = pullRequests.slice(0, 2);
+const additionalPullRequests = pullRequests.slice(2);
+const formatMonth = (date: Date) =>
+	new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
+const dateRange = repository.data.endedAt
+	? `${formatMonth(repository.data.startedAt)} — ${formatMonth(repository.data.endedAt)}`
+	: `${formatMonth(repository.data.startedAt)} — present`;
+---
+
+<article
+	class="contribution-repository"
+	data-repository={repository.data.repository}
+	data-reveal={String(Math.min(index, 3))}
+>
+	<header class="contribution-repository__header">
+		<p class="contribution-repository__index">
+			{String(index).padStart(2, '0')} / Repository
+		</p>
+		<div class="contribution-repository__heading">
+			<div>
+				<h2>
+					<a
+						href={`https://github.com/${repository.data.repository}`}
+						target="_blank"
+						rel="noreferrer"
+					>
+						<span class="contribution-repository__name">{repository.data.repository}</span><span
+							aria-hidden="true"> ↗</span
+						>
+					</a>
+				</h2>
+				<p class="contribution-repository__range">{dateRange}</p>
+			</div>
+			<p class="contribution-repository__role">{repository.data.role}</p>
+		</div>
+	</header>
+
+	<div class="contribution-repository__context">
+		<p>{repository.data.summary}</p>
+		<ul aria-label={`${repository.data.repository} topics`}>
+			{repository.data.topics.map((topic) => <li>{topic}</li>)}
+		</ul>
+	</div>
+
+	<div class="contribution-repository__history">
+		<h3>Selected pull requests</h3>
+		<ul class="pull-request-list">
+			{initialPullRequests.map((pullRequest) => <PullRequestRow pullRequest={pullRequest} />)}
+		</ul>
+		{
+			additionalPullRequests.length > 0 && (
+				<details class="contribution-disclosure">
+					<summary>See {additionalPullRequests.length} more contributions</summary>
+					<ul class="pull-request-list pull-request-list--additional">
+						{additionalPullRequests.map((pullRequest) => (
+							<PullRequestRow pullRequest={pullRequest} />
+						))}
+					</ul>
+				</details>
+			)
+		}
+	</div>
+</article>
