@@ -1,0 +1,159 @@
+{
+  "verifiedAt": "2026-07-22T10:29:49.825Z",
+  "pullRequests": [
+    {
+      "repository": "battery-pack-rs/battery-pack",
+      "number": 160,
+      "title": "feat(bp-managed): resolve managed deps in target-gated tables",
+      "url": "https://github.com/battery-pack-rs/battery-pack/pull/160",
+      "outcome": "open",
+      "createdAt": "2026-07-08T17:24:02Z",
+      "updatedAt": "2026-07-10T06:04:37Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "battery-pack-rs/battery-pack",
+      "number": 135,
+      "title": "refactor(manifest): use cargo_metadata for parsing and discovery",
+      "url": "https://github.com/battery-pack-rs/battery-pack/pull/135",
+      "outcome": "merged",
+      "createdAt": "2026-05-19T11:36:54Z",
+      "updatedAt": "2026-07-02T19:29:37Z",
+      "closedAt": "2026-07-02T19:29:37Z",
+      "mergedAt": "2026-07-02T19:29:37Z"
+    },
+    {
+      "repository": "battery-pack-rs/battery-pack",
+      "number": 134,
+      "title": "Fix Windows path handling in template validation ",
+      "url": "https://github.com/battery-pack-rs/battery-pack/pull/134",
+      "outcome": "merged",
+      "createdAt": "2026-05-19T11:26:02Z",
+      "updatedAt": "2026-05-27T17:50:19Z",
+      "closedAt": "2026-05-27T17:50:19Z",
+      "mergedAt": "2026-05-27T17:50:18Z"
+    },
+    {
+      "repository": "nikomatsakis/skill-tree",
+      "number": 29,
+      "title": "Project fetching: typed GraphQL layer for GitHub Projects V2",
+      "url": "https://github.com/nikomatsakis/skill-tree/pull/29",
+      "outcome": "merged",
+      "createdAt": "2026-05-12T10:36:02Z",
+      "updatedAt": "2026-07-06T13:00:50Z",
+      "closedAt": "2026-06-16T07:37:20Z",
+      "mergedAt": "2026-06-16T07:37:19Z"
+    },
+    {
+      "repository": "nikomatsakis/skill-tree",
+      "number": 28,
+      "title": "Implement GitHub client",
+      "url": "https://github.com/nikomatsakis/skill-tree/pull/28",
+      "outcome": "merged",
+      "createdAt": "2026-05-09T14:25:38Z",
+      "updatedAt": "2026-05-12T09:20:22Z",
+      "closedAt": "2026-05-12T09:06:22Z",
+      "mergedAt": "2026-05-12T09:06:22Z"
+    },
+    {
+      "repository": "nikomatsakis/skill-tree",
+      "number": 26,
+      "title": "Project scaffold: docs, CI, and test infrastructure",
+      "url": "https://github.com/nikomatsakis/skill-tree/pull/26",
+      "outcome": "merged",
+      "createdAt": "2026-05-04T11:30:45Z",
+      "updatedAt": "2026-05-07T10:12:16Z",
+      "closedAt": "2026-05-07T10:12:16Z",
+      "mergedAt": "2026-05-07T10:12:16Z"
+    },
+    {
+      "repository": "rust-lang/a-mir-formality",
+      "number": 434,
+      "title": "fix: Accept Rust-style integer literal syntax like `17_u32`",
+      "url": "https://github.com/rust-lang/a-mir-formality/pull/434",
+      "outcome": "merged",
+      "createdAt": "2026-07-13T13:22:26Z",
+      "updatedAt": "2026-07-21T16:00:18Z",
+      "closedAt": "2026-07-21T16:00:16Z",
+      "mergedAt": "2026-07-21T16:00:16Z"
+    },
+    {
+      "repository": "rust-lang/a-mir-formality",
+      "number": 430,
+      "title": "Optional else branch",
+      "url": "https://github.com/rust-lang/a-mir-formality/pull/430",
+      "outcome": "open",
+      "createdAt": "2026-07-09T14:48:07Z",
+      "updatedAt": "2026-07-21T18:47:51Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "symposium-dev/recommendations",
+      "number": 2,
+      "title": "Clean up SKILL.md frontmatter and add source attribution",
+      "url": "https://github.com/symposium-dev/recommendations/pull/2",
+      "outcome": "closed",
+      "createdAt": "2026-03-24T10:46:31Z",
+      "updatedAt": "2026-04-02T14:13:33Z",
+      "closedAt": "2026-04-02T14:13:33Z",
+      "mergedAt": null
+    },
+    {
+      "repository": "symposium-dev/recommendations",
+      "number": 1,
+      "title": "Add symposium-rust-lang skill",
+      "url": "https://github.com/symposium-dev/recommendations/pull/1",
+      "outcome": "merged",
+      "createdAt": "2026-03-23T17:49:58Z",
+      "updatedAt": "2026-03-24T13:42:07Z",
+      "closedAt": "2026-03-23T19:21:33Z",
+      "mergedAt": "2026-03-23T19:21:33Z"
+    },
+    {
+      "repository": "symposium-dev/symposium",
+      "number": 261,
+      "title": "Telemetry/243 emitting events",
+      "url": "https://github.com/symposium-dev/symposium/pull/261",
+      "outcome": "open",
+      "createdAt": "2026-07-10T14:59:05Z",
+      "updatedAt": "2026-07-17T22:09:51Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "symposium-dev/symposium",
+      "number": 255,
+      "title": "docs: rewrite README, fix CHANGELOG typos",
+      "url": "https://github.com/symposium-dev/symposium/pull/255",
+      "outcome": "merged",
+      "createdAt": "2026-07-01T13:32:58Z",
+      "updatedAt": "2026-07-07T17:22:01Z",
+      "closedAt": "2026-07-07T17:22:01Z",
+      "mergedAt": "2026-07-07T17:22:01Z"
+    },
+    {
+      "repository": "symposium-dev/symposium",
+      "number": 219,
+      "title": "Add plugin-vended `cargo agents` subcommands",
+      "url": "https://github.com/symposium-dev/symposium/pull/219",
+      "outcome": "merged",
+      "createdAt": "2026-05-13T11:54:23Z",
+      "updatedAt": "2026-06-04T08:34:06Z",
+      "closedAt": "2026-06-03T23:09:07Z",
+      "mergedAt": "2026-06-03T23:09:07Z"
+    },
+    {
+      "repository": "symposium-dev/symposium",
+      "number": 143,
+      "title": "fix(windows): use platform_binary_name to resolve sparkle-mcp.exe path",
+      "url": "https://github.com/symposium-dev/symposium/pull/143",
+      "outcome": "merged",
+      "createdAt": "2026-02-21T10:47:09Z",
+      "updatedAt": "2026-02-23T17:13:37Z",
+      "closedAt": "2026-02-23T17:13:36Z",
+      "mergedAt": "2026-02-23T17:13:36Z"
+    }
+  ]
+}

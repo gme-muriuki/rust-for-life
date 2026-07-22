@@ -1,1 +1,49 @@
-[]
+[
+	{
+		"id": "symposium",
+		"repository": "symposium-dev/symposium",
+		"role": "Windows compatibility, plugin workflows, documentation, and telemetry implementation.",
+		"summary": "A continuing set of changes across the agent-mod platform, from cross-platform execution paths to plugin commands and event emission.",
+		"topics": ["rust", "developer-tooling", "agents"],
+		"startedAt": "2026-02-21",
+		"featuredPullRequests": [261, 255, 219, 143]
+	},
+	{
+		"id": "a-mir-formality",
+		"repository": "rust-lang/a-mir-formality",
+		"role": "Parser and language-model extensions for Rust syntax cases.",
+		"summary": "Focused changes to the MIR formality model, including Rust-style integer literals and optional else branches.",
+		"topics": ["rust", "language-tooling", "formal-models"],
+		"startedAt": "2026-07-09",
+		"featuredPullRequests": [434, 430]
+	},
+	{
+		"id": "skill-tree",
+		"repository": "nikomatsakis/skill-tree",
+		"role": "Project scaffold and typed GitHub Projects integration.",
+		"summary": "A sequence of merged foundations spanning CI, configuration discovery, a GitHub client, and a typed GraphQL layer.",
+		"topics": ["rust", "github", "graphql"],
+		"startedAt": "2026-05-04",
+		"endedAt": "2026-06-16",
+		"featuredPullRequests": [29, 28, 26]
+	},
+	{
+		"id": "battery-pack",
+		"repository": "battery-pack-rs/battery-pack",
+		"role": "Manifest discovery, Windows path correctness, and managed dependency resolution.",
+		"summary": "Cross-platform and Cargo-manifest work for a tool that helps Rust projects adopt curated dependency packs.",
+		"topics": ["rust", "cargo", "developer-tooling"],
+		"startedAt": "2026-05-19",
+		"featuredPullRequests": [160, 135, 134]
+	},
+	{
+		"id": "recommendations",
+		"repository": "symposium-dev/recommendations",
+		"role": "Rust skill content, frontmatter cleanup, and source attribution.",
+		"summary": "Small content changes that established the Rust recommendation and clarified its metadata and provenance.",
+		"topics": ["rust", "agents", "documentation"],
+		"startedAt": "2026-03-23",
+		"endedAt": "2026-04-02",
+		"featuredPullRequests": [2, 1]
+	}
+]
