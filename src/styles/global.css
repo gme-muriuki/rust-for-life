@@ -3,6 +3,7 @@
 @import "./prose.css";
 @import "./writing.css";
 @import "./editorial.css";
+@import "./projects.css";
 @import "./motion.css";
 
 @layer base {
@@ -489,6 +490,17 @@ main:focus {
 
 .project-card__content {
 	padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.project-card__content .maturity-label {
+	margin-block-start: 1.25rem;
+}
+
+.project-card__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-block-start: 1.5rem;
 }
 
 .project-card__name {

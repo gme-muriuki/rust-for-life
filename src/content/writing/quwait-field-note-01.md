@@ -7,6 +7,7 @@ kind: field-note
 topics:
   - rust
   - debugging
+project: quwait
 featured: false
 revisionNote: Draft fixture for author review; it makes no repository-specific claims.
 ---
