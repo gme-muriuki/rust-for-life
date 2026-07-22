@@ -19,6 +19,8 @@ test('desktop home exposes its identity and primary landmarks', async ({ page })
 	await expect(page).toHaveTitle(/James Muriuki/);
 	await expect(page.locator('main')).toHaveCount(1);
 	await expect(page.getByRole('heading', { level: 1, name: 'James Muriuki' })).toBeVisible();
+	await expect(page.locator('.portrait-frame--home img')).toBeVisible();
+	await expect(page.locator('.portrait-frame--home img')).toHaveAttribute('alt', '');
 	await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main-content');
 
 	const navigation = page.getByRole('navigation', { name: 'Primary navigation' });

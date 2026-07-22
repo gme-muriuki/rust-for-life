@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
+import profilePortrait from '../assets/images/profile.jpeg';
 import PullRequestRow from '../components/contributions/PullRequestRow.astro';
+import PortraitFrame from '../components/media/PortraitFrame.astro';
 import MaturityLabel from '../components/projects/MaturityLabel.astro';
 import WritingCard from '../components/writing/WritingCard.astro';
 import pullRequestCacheValue from '../data/github/pull-requests.json';
@@ -52,8 +54,14 @@ const contributionPreviews = previewRepositoryNames.flatMap((repositoryName) => 
 				</p>
 			</div>
 
-			<div class="portrait-placeholder" data-reveal="2">
-				<span>Portrait pending sign-off</span>
+			<div class="home-portrait" data-reveal="2">
+				<PortraitFrame
+					src={profilePortrait}
+					alt=""
+					caption={null}
+					variant="home"
+				/>
+				<p aria-hidden="true">Portrait / 2026</p>
 			</div>
 		</div>
 	</section>

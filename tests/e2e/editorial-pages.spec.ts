@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { expectNoSeriousAccessibilityViolations } from './accessibility';
 
-test('About is a magazine profile with an intentional accessible portrait fallback', async ({ page }) => {
+test('About is a magazine profile with a responsive accessible portrait', async ({ page }) => {
 	const response = await page.goto('/about/');
 
 	expect(response?.ok()).toBe(true);
 	await expect(page.getByRole('heading', { level: 1, name: 'About James Muriuki' })).toBeVisible();
-	await expect(
-		page.getByRole('img', { name: 'Illustrated JM monogram for James Muriuki' }),
-	).toBeVisible();
-	await expect(page.locator('.portrait-frame img')).toHaveCount(0);
+	const portrait = page.getByRole('img', { name: 'James Muriuki standing in a sunlit atrium' });
+	await expect(portrait).toBeVisible();
+	await expect(portrait).toHaveAttribute('srcset', /272w.+544w.+816w/);
+	await expect(page.locator('.portrait-frame')).toHaveAttribute('data-portrait-mode', 'image');
 	await expect(page.getByRole('note', { name: 'Author review boundary' })).toContainText(
 		'Detailed biography remains unpublished',
 	);
@@ -60,9 +60,12 @@ test('editorial pages preserve their content without JavaScript', async ({ brows
 	}
 });
 
-test('editorial pages have no serious automated accessibility violations', async ({ page }) => {
-	for (const route of ['/about/', '/now/']) {
+for (const { label, route } of [
+	{ label: 'About', route: '/about/' },
+	{ label: 'Now', route: '/now/' },
+]) {
+	test(`${label} has no serious automated accessibility violations`, async ({ page }) => {
 		await page.goto(route);
 		await expectNoSeriousAccessibilityViolations(page);
-	}
-});
+	});
+}

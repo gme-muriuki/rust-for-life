@@ -266,44 +266,35 @@ main:focus {
 	color: var(--ink-muted);
 }
 
-.portrait-placeholder {
+.home-portrait {
 	position: relative;
-	display: grid;
 	width: min(100%, 22rem);
-	aspect-ratio: 4 / 5;
-	place-items: end start;
-	overflow: hidden;
-	padding: 1.1rem;
-	border: 1px solid var(--rule);
-	background:
-		radial-gradient(circle at 53% 37%, var(--paper-bright) 0 14%, transparent 14.4%),
-		radial-gradient(ellipse at 52% 88%, rgb(41 37 33 / 0.09) 0 35%, transparent 35.5%),
-		linear-gradient(145deg, rgb(53 96 74 / 0.16), rgb(49 95 155 / 0.08));
-	box-shadow: var(--shadow-paper);
 }
 
-.portrait-placeholder::before,
-.portrait-placeholder::after {
+.home-portrait::before,
+.home-portrait::after {
 	position: absolute;
 	border: 1px solid rgb(41 37 33 / 0.22);
 	border-radius: 50%;
-	content: "";
+	content: '';
+	pointer-events: none;
 }
 
-.portrait-placeholder::before {
-	inset: 13% -37% 18% 22%;
+.home-portrait::before {
+	inset: -13% -17% 12% 28%;
 }
 
-.portrait-placeholder::after {
-	inset: 25% -20% 9% 5%;
+.home-portrait::after {
+	inset: 18% -10% -10% -8%;
 }
 
-.portrait-placeholder span {
-	position: relative;
-	z-index: 1;
+.home-portrait > p {
+	margin: 1.35rem 0 0;
+	color: var(--ink-muted);
 	font-family: var(--font-mono);
 	font-size: 0.68rem;
 	letter-spacing: 0.09em;
+	text-align: center;
 	text-transform: uppercase;
 }
 
@@ -641,7 +632,7 @@ main:focus {
 		grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.36fr);
 	}
 
-	.portrait-placeholder {
+	.home-portrait {
 		justify-self: end;
 	}
 
@@ -690,7 +681,7 @@ main:focus {
 		padding-inline: 0.45rem;
 	}
 
-	.portrait-placeholder {
+	.home-portrait {
 		max-width: 17rem;
 	}
 }

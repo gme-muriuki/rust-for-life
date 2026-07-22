@@ -68,6 +68,22 @@
 
 .portrait-frame img {
 	object-fit: cover;
+	object-position: 50% 22%;
+}
+
+.portrait-frame--home {
+	width: min(100%, 22rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 0.55rem var(--paper),
+		0 0 0 0.62rem var(--rule),
+		var(--shadow-paper);
+}
+
+.portrait-frame--home img {
+	object-position: 50% 18%;
+	transform: scale(1.22);
 }
 
 .portrait-frame__fallback {

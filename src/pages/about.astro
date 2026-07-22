@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import profilePortrait from '../assets/images/profile.jpeg';
 import PortraitFrame from '../components/media/PortraitFrame.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -25,7 +26,11 @@ const { Content } = await render(entry);
 					<p>Detailed biography remains unpublished until James reviews every personal claim.</p>
 				</aside>
 			</div>
-			<PortraitFrame />
+			<PortraitFrame
+				src={profilePortrait}
+				alt="James Muriuki standing in a sunlit atrium"
+				caption="James Muriuki / portrait, 2026"
+			/>
 		</div>
 	</header>
 
