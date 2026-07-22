@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validateDistLinks } from '../../src/lib/dist-links';
@@ -25,5 +26,11 @@ describe('built HTML discovery and links', () => {
 		expect(notFound?.internalLinks).toEqual(
 			expect.arrayContaining(['/', '/writing/', '/projects/', '/now/']),
 		);
+	});
+
+	it('ships no analytics adapter when provider configuration is absent', async () => {
+		const home = await readFile(resolve(process.cwd(), 'dist/index.html'), 'utf8');
+		expect(home).not.toContain('data-analytics-config');
+		expect(home).not.toContain('portfolioAnalytics');
 	});
 });
