@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pages = await getCollection('pages');
+const entry = pages.find(({ data }) => data.page === 'now' && data.status === 'published');
+
+if (!entry?.data.asOf) throw new Error('A published Now page with an asOf date is required.');
+
+const { Content } = await render(entry);
+const dateTime = entry.data.asOf.toISOString().slice(0, 10);
+const displayDate = entry.data.asOf.toLocaleDateString('en', {
+	month: 'long',
+	day: 'numeric',
+	year: 'numeric',
+	timeZone: 'UTC',
+});
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+	<header class="now-header">
+		<div class="site-shell now-header__inner">
+			<div>
+				<p class="eyebrow">A dated working snapshot</p>
+				<h1>Now</h1>
+			</div>
+			<div class="now-header__summary">
+				<p>{entry.data.description}</p>
+				<p class="now-header__date">As of <time datetime={dateTime}>{displayDate}</time></p>
+			</div>
+		</div>
+	</header>
+
+	<section class="now-body" aria-label="Current snapshot">
+		<div class="site-shell now-body__grid">
+			<aside class="now-stamp" aria-label={`Snapshot dated ${displayDate}`}>
+				<span>Current record</span>
+				<strong>{displayDate}</strong>
+				<p>This page changes deliberately, not continuously.</p>
+			</aside>
+			<div class="prose editorial-prose now-prose">
+				<Content />
+			</div>
+		</div>
+	</section>
+</BaseLayout>

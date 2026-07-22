@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./prose.css";
 @import "./writing.css";
+@import "./editorial.css";
 @import "./motion.css";
 
 @layer base {

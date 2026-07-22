@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import PortraitFrame from '../components/media/PortraitFrame.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pages = await getCollection('pages');
+const entry = pages.find(({ data }) => data.page === 'about' && data.status === 'published');
+
+if (!entry) throw new Error('A published About page is required.');
+
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+	<header class="about-hero">
+		<div class="site-shell about-hero__grid">
+			<div class="about-hero__copy">
+				<p class="eyebrow">Profile / working context</p>
+				<h1>About James Muriuki</h1>
+				<p class="about-hero__standfirst">
+					A Rust developer making room for systems work, open questions, and the reasoning between
+					them.
+				</p>
+				<aside class="author-boundary" role="note" aria-label="Author review boundary">
+					<p>Detailed biography remains unpublished until James reviews every personal claim.</p>
+				</aside>
+			</div>
+			<PortraitFrame />
+		</div>
+	</header>
+
+	<section class="editorial-body" aria-label="About profile">
+		<div class="site-shell editorial-body__grid">
+			<p class="editorial-body__folio" aria-hidden="true">JM / 01</p>
+			<div class="prose editorial-prose">
+				<Content />
+			</div>
+		</div>
+	</section>
+</BaseLayout>
