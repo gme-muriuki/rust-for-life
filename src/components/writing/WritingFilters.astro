@@ -1,0 +1,131 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatTaxonomyLabel, toTaxonomySlug, uniqueTaxonomyValues } from '../../lib/content/taxonomy';
+
+interface Props {
+	entries: CollectionEntry<'writing'>[];
+}
+
+const { entries } = Astro.props;
+const kindLabels = {
+	'design-essay': 'Design essays',
+	'project-journal': 'Project journals',
+	'field-note': 'Field notes',
+};
+const kinds = [...new Set(entries.map(({ data }) => data.kind))];
+const topics = uniqueTaxonomyValues(entries.flatMap(({ data }) => data.topics));
+const projects = uniqueTaxonomyValues(
+	entries.flatMap(({ data }) => (data.project ? [data.project] : [])),
+);
+const series = uniqueTaxonomyValues(entries.flatMap(({ data }) => (data.series ? [data.series] : [])));
+---
+
+{
+	entries.length > 0 && (
+		<nav class="writing-filters" aria-label="Filter writing">
+			<div class="writing-filters__group">
+				<p>View</p>
+				<ul>
+					<li>
+						<a href="/writing/" data-writing-filter-link>
+							All writing
+						</a>
+					</li>
+					{kinds.map((kind) => (
+						<li>
+							<a href={`/writing/?kind=${kind}`} data-writing-filter-link>
+								{kindLabels[kind]}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<div class="writing-filters__group">
+				<p>Topics</p>
+				<ul>
+					{topics.map((topic) => (
+						<li>
+							<a href={`/tags/${topic.slug}/`}>{topic.label}</a>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			{series.length > 0 && (
+				<div class="writing-filters__group">
+					<p>Series</p>
+					<ul>
+						{series.map((item) => (
+							<li>
+								<a href={`/series/${item.slug}/`}>{formatTaxonomyLabel(item.label)}</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+
+			{projects.length > 0 && (
+				<div class="writing-filters__group">
+					<p>Projects</p>
+					<ul>
+						{projects.map((project) => (
+							<li>
+								<a href={`/writing/?project=${toTaxonomySlug(project.label)}`} data-writing-filter-link>
+									{project.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+
+			<p class="writing-filters__status" data-writing-filter-status aria-live="polite">
+				{entries.length} draft preview {entries.length === 1 ? 'entry' : 'entries'}
+			</p>
+		</nav>
+	)
+}
+
+<script>
+	const supportedFilters = ['kind', 'topic', 'project', 'series'] as const;
+	const items = [...document.querySelectorAll<HTMLElement>('[data-writing-item]')];
+	const groups = [...document.querySelectorAll<HTMLElement>('[data-writing-group]')];
+	const emptyState = document.querySelector<HTMLElement>('[data-writing-filter-empty]');
+	const status = document.querySelector<HTMLElement>('[data-writing-filter-status]');
+
+	function applyWritingFilters() {
+		const parameters = new URLSearchParams(window.location.search);
+		const filters = Object.fromEntries(
+			supportedFilters.map((key) => [key, parameters.get(key)?.toLowerCase()]),
+		);
+
+		for (const item of items) {
+			const itemTopics = item.dataset.topics?.split('|') ?? [];
+			item.hidden = Boolean(
+				(filters.kind && item.dataset.kind !== filters.kind) ||
+					(filters.topic && !itemTopics.includes(filters.topic)) ||
+					(filters.project && item.dataset.project !== filters.project) ||
+					(filters.series && item.dataset.series !== filters.series),
+			);
+		}
+
+		for (const group of groups) {
+			group.hidden = !group.querySelector('[data-writing-item]:not([hidden])');
+		}
+
+		const visibleCount = items.filter((item) => !item.hidden).length;
+		if (emptyState) emptyState.hidden = visibleCount > 0;
+		if (status) status.textContent = `${visibleCount} ${visibleCount === 1 ? 'entry' : 'entries'} shown`;
+
+		for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-writing-filter-link]')) {
+			const target = new URL(link.href);
+			const isCurrent = target.pathname === window.location.pathname && target.search === window.location.search;
+			if (isCurrent) link.setAttribute('aria-current', 'page');
+			else link.removeAttribute('aria-current');
+		}
+	}
+
+	applyWritingFilters();
+	window.addEventListener('popstate', applyWritingFilters);
+</script>

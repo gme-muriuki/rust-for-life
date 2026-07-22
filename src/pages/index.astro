@@ -1,6 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
+import WritingCard from '../components/writing/WritingCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getVisibleWriting } from '../lib/content/queries';
+import { validateContentModel } from '../lib/content/relationships';
 import { SITE } from '../lib/site';
+
+const [writing, projects] = await Promise.all([getCollection('writing'), getCollection('projects')]);
+validateContentModel({ writing, projects });
+const includeDrafts = import.meta.env.DEV || process.env.CONTENT_PREVIEW_DRAFTS === 'true';
+const visibleWriting = getVisibleWriting(writing, { includeDrafts });
+const featuredWriting =
+	visibleWriting.find(({ data }) => data.featured) ??
+	visibleWriting.find(({ data }) => data.kind === 'design-essay');
+const recentWriting = visibleWriting.filter(({ id }) => id !== featuredWriting?.id).slice(0, 2);
 ---
 
 <BaseLayout>
@@ -65,26 +78,46 @@ import { SITE } from '../lib/site';
 			</div>
 
 			<div class="writing-grid">
-				<article class="editorial-card editorial-card--feature">
-					<p class="status-label">Editorial queue</p>
-					<h3>Featured essay arrives after technical review.</h3>
-					<p>The first investigation remains private until its claims, examples, and open questions are checked.</p>
-				</article>
-				<div>
-					<p class="status-label">Recent notes</p>
-					<ul class="notes-list">
-						<li>
-							<span>Field note</span>
-							<strong>The notebook is intentionally quiet.</strong>
-							<span>Entries appear here only after review.</span>
-						</li>
-						<li>
-							<span>Project journal</span>
-							<strong>Build decisions will remain traceable.</strong>
-							<span>Journal publishing begins with the content layer.</span>
-						</li>
-					</ul>
-				</div>
+				{
+					featuredWriting ? (
+						<WritingCard entry={featuredWriting} />
+					) : (
+						<article class="editorial-card editorial-card--feature">
+							<p class="status-label">Editorial queue</p>
+							<h3>Featured essay arrives after technical review.</h3>
+							<p>
+								The first investigation remains private until its claims, examples, and open questions
+								are checked.
+							</p>
+						</article>
+					)
+				}
+				{
+					recentWriting.length > 0 ? (
+						<div class="home-writing-recents">
+							<p class="status-label">Recent notes</p>
+							<div class="home-writing-recents__items">
+								{recentWriting.map((entry) => <WritingCard entry={entry} />)}
+							</div>
+						</div>
+					) : (
+						<div>
+							<p class="status-label">Recent notes</p>
+							<ul class="notes-list">
+								<li>
+									<span>Field note</span>
+									<strong>The notebook is intentionally quiet.</strong>
+									<span>Entries appear here only after review.</span>
+								</li>
+								<li>
+									<span>Project journal</span>
+									<strong>Build decisions will remain traceable.</strong>
+									<span>Journal publishing begins with the content layer.</span>
+								</li>
+							</ul>
+						</div>
+					)
+				}
 			</div>
 		</div>
 	</section>

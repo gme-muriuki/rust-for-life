@@ -26,6 +26,18 @@ test('desktop home exposes its identity and primary landmarks', async ({ page })
 	await expect(navigation.getByRole('link')).toHaveCount(4);
 });
 
+test('home writing section is populated from the shared draft-preview collection', async ({ page }) => {
+	await page.goto('/');
+
+	const writing = page.locator('#writing');
+	await expect(writing.locator('[data-writing-item]')).toHaveCount(3);
+	await expect(
+		writing.getByRole('link', { name: 'Designing the quwait case study as evidence' }),
+	).toBeVisible();
+	await expect(writing.getByRole('link', { name: 'Building an evidence ledger for quwait' })).toBeVisible();
+	await expect(writing.getByRole('link', { name: 'Separating observation from inference' })).toBeVisible();
+});
+
 test('mobile home keeps navigation and content within a 360px viewport', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
 	await page.goto('/');

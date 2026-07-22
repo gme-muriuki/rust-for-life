@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import WritingCard from './WritingCard.astro';
+
+interface Props {
+	entries: CollectionEntry<'writing'>[];
+	grouped?: boolean;
+}
+
+const { entries, grouped = true } = Astro.props;
+const groups = [
+	{
+		kind: 'design-essay',
+		title: 'Design essays',
+		note: 'Durable arguments, trade-offs, and open questions.',
+	},
+	{
+		kind: 'project-journal',
+		title: 'Project journals',
+		note: 'Ordered records of an investigation as its evidence changes.',
+	},
+	{
+		kind: 'field-note',
+		title: 'Field notes',
+		note: 'Compact observations, fragments, and next experiments.',
+	},
+] as const;
+---
+
+{
+	entries.length === 0 ? (
+		<div class="writing-empty" role="status">
+			<p class="eyebrow">Editorial queue</p>
+			<h2>No reviewed writing is public yet.</h2>
+			<p>Drafts stay out of production until their claims and copy are approved.</p>
+		</div>
+	) : grouped ? (
+		<div class="writing-groups">
+			{groups.map((group) => {
+				const groupEntries = entries.filter(({ data }) => data.kind === group.kind);
+				return groupEntries.length > 0 ? (
+					<section class:list={['writing-group', `writing-group--${group.kind}`]} data-writing-group>
+						<header class="writing-group__header">
+							<h2>{group.title}</h2>
+							<p>{group.note}</p>
+						</header>
+						<div class="writing-group__items">
+							{groupEntries.map((entry) => <WritingCard entry={entry} />)}
+						</div>
+					</section>
+				) : null;
+			})}
+		</div>
+	) : (
+		<div class="writing-group__items writing-group__items--ordered">
+			{entries.map((entry) => <WritingCard entry={entry} headingLevel={2} />)}
+		</div>
+	)
+}
+
+<p class="writing-filter-empty" data-writing-filter-empty role="status" hidden>
+	No writing matches this combination. <a href="/writing/">Show every entry</a>.
+</p>

@@ -4,21 +4,66 @@ type PublishableEntry = {
 		status: string;
 		publishedAt?: Date;
 		featured?: boolean;
+		kind?: string;
 		topics?: string[];
+		project?: string;
 		series?: string;
 		seriesOrder?: number;
 	};
 };
 
-export function getPublishedWriting<Entry extends PublishableEntry>(entries: readonly Entry[]): Entry[] {
-	return entries
-		.filter(({ data }) => data.status === 'published')
-		.toSorted((left, right) => {
-			const dateDifference =
-				(right.data.publishedAt?.valueOf() ?? 0) - (left.data.publishedAt?.valueOf() ?? 0);
+interface WritingFilters {
+	kind?: string;
+	topic?: string;
+	project?: string;
+	series?: string;
+}
 
-			return dateDifference || left.id.localeCompare(right.id);
-		});
+function sortWriting<Entry extends PublishableEntry>(entries: readonly Entry[]): Entry[] {
+	return entries.toSorted((left, right) => {
+		const dateDifference =
+			(right.data.publishedAt?.valueOf() ?? 0) - (left.data.publishedAt?.valueOf() ?? 0);
+
+		return dateDifference || left.id.localeCompare(right.id);
+	});
+}
+
+export function getPublishedWriting<Entry extends PublishableEntry>(entries: readonly Entry[]): Entry[] {
+	return sortWriting(entries.filter(({ data }) => data.status === 'published'));
+}
+
+export function getVisibleWriting<Entry extends PublishableEntry>(
+	entries: readonly Entry[],
+	options: { includeDrafts?: boolean } = {},
+): Entry[] {
+	return options.includeDrafts ? sortWriting(entries) : getPublishedWriting(entries);
+}
+
+export function filterWriting<Entry extends PublishableEntry>(
+	entries: readonly Entry[],
+	filters: WritingFilters,
+): Entry[] {
+	const normalizedFilters = Object.fromEntries(
+		Object.entries(filters).map(([key, value]) => [key, value?.trim().toLowerCase()]),
+	) as Record<keyof WritingFilters, string | undefined>;
+
+	return entries.filter(({ data }) => {
+		if (normalizedFilters.kind && data.kind?.toLowerCase() !== normalizedFilters.kind) return false;
+		if (
+			normalizedFilters.topic &&
+			!data.topics?.some((topic) => topic.toLowerCase() === normalizedFilters.topic)
+		) {
+			return false;
+		}
+		if (normalizedFilters.project && data.project?.toLowerCase() !== normalizedFilters.project) {
+			return false;
+		}
+		if (normalizedFilters.series && data.series?.toLowerCase() !== normalizedFilters.series) {
+			return false;
+		}
+
+		return true;
+	});
 }
 
 export function getFeaturedWriting<Entry extends PublishableEntry>(
@@ -48,8 +93,9 @@ export function getTopicCounts<Entry extends PublishableEntry>(
 export function getSeriesWriting<Entry extends PublishableEntry>(
 	entries: readonly Entry[],
 	series: string,
+	options: { includeDrafts?: boolean } = {},
 ): Entry[] {
-	return getPublishedWriting(entries)
+	return getVisibleWriting(entries, options)
 		.filter(({ data }) => data.series === series)
 		.sort(
 			(left, right) =>

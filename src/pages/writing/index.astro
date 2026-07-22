@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import WritingFilters from '../../components/writing/WritingFilters.astro';
+import WritingList from '../../components/writing/WritingList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getVisibleWriting } from '../../lib/content/queries';
+import { validateContentModel } from '../../lib/content/relationships';
+
+const [writing, projects] = await Promise.all([getCollection('writing'), getCollection('projects')]);
+validateContentModel({ writing, projects });
+const includeDrafts = import.meta.env.DEV || process.env.CONTENT_PREVIEW_DRAFTS === 'true';
+const visibleWriting = getVisibleWriting(writing, { includeDrafts });
+---
+
+<BaseLayout
+	title="Writing"
+	description="Design essays, project journals, and field notes about Rust systems and technical reasoning."
+>
+	<header class="writing-hero">
+		<div class="site-shell writing-hero__grid">
+			<div>
+				<p class="eyebrow">Essays / journals / field notes</p>
+				<h1>Writing in layers</h1>
+			</div>
+			<p>
+				Long arguments, changing investigations, and compact observations share one reviewed,
+				portable publishing system.
+			</p>
+		</div>
+	</header>
+
+	<div class="writing-library site-shell">
+		<WritingFilters entries={visibleWriting} />
+		<WritingList entries={visibleWriting} />
+	</div>
+</BaseLayout>

@@ -1,0 +1,322 @@
+.writing-hero,
+.archive-header {
+	border-bottom: 1px solid var(--rule);
+}
+
+.writing-hero {
+	padding-block: clamp(4.5rem, 11vw, 8.5rem);
+}
+
+.writing-hero__grid {
+	display: grid;
+	gap: clamp(2rem, 6vw, 6rem);
+	align-items: end;
+}
+
+.writing-hero h1,
+.archive-header h1 {
+	max-width: 13ch;
+	margin: 0.18em 0 0;
+	font-family: var(--font-display);
+	font-size: var(--text-heading);
+	letter-spacing: -0.05em;
+	line-height: 0.95;
+	text-wrap: balance;
+}
+
+.writing-hero__grid > p,
+.archive-header__inner > p:last-child {
+	max-width: var(--reading-measure);
+	margin: 0;
+	color: var(--ink-muted);
+	font-size: var(--text-subheading);
+	line-height: 1.35;
+}
+
+.writing-library {
+	padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.writing-filters {
+	display: grid;
+	gap: 1.5rem;
+	margin-bottom: clamp(4rem, 10vw, 8rem);
+	padding-block: 1.5rem;
+	border-block: 1px solid var(--rule);
+}
+
+.writing-filters__group > p,
+.writing-filters__status {
+	margin: 0 0 0.65rem;
+	color: var(--ink-muted);
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.writing-filters__group ul,
+.writing-card__topics {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.writing-filters a,
+.writing-card__topics a,
+.writing-card__series {
+	display: inline-flex;
+	min-height: 2.25rem;
+	align-items: center;
+	padding: 0.35rem 0.65rem;
+	border: 1px solid var(--rule);
+	background: rgb(255 250 240 / 0.42);
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.writing-filters a:hover,
+.writing-filters a[aria-current='page'],
+.writing-card__topics a:hover,
+.writing-card__series:hover {
+	border-color: var(--oxide);
+	background: var(--ink);
+	color: var(--paper-bright);
+}
+
+.writing-filters__status {
+	margin: 0;
+	align-self: end;
+}
+
+.writing-groups,
+.writing-group__items,
+.home-writing-recents__items {
+	display: grid;
+	gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.writing-groups {
+	gap: clamp(4rem, 10vw, 8rem);
+}
+
+.home-writing-recents {
+	display: grid;
+	gap: 1rem;
+}
+
+.writing-group__header {
+	display: grid;
+	gap: 0.6rem;
+	margin-bottom: 1.5rem;
+}
+
+.writing-group__header h2 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: clamp(1.8rem, 4vw, 3rem);
+	letter-spacing: -0.035em;
+	line-height: 1;
+}
+
+.writing-group__header p {
+	max-width: 40rem;
+	margin: 0;
+	color: var(--ink-muted);
+}
+
+.writing-card {
+	position: relative;
+	display: grid;
+	min-width: 0;
+	gap: 1rem;
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+	border: 1px solid var(--rule);
+	background: rgb(255 250 240 / 0.52);
+}
+
+.writing-card[hidden],
+.writing-group[hidden] {
+	display: none;
+}
+
+.writing-card--design-essay {
+	min-height: clamp(20rem, 42vw, 30rem);
+	align-content: end;
+	overflow: hidden;
+	background: var(--ink);
+	color: var(--paper-bright);
+}
+
+.writing-card--design-essay::after {
+	position: absolute;
+	top: -8rem;
+	right: -5rem;
+	width: 22rem;
+	height: 22rem;
+	border: 1px solid rgb(255 250 240 / 0.18);
+	border-radius: 50%;
+	content: '';
+}
+
+.writing-card--project-journal {
+	border-left: 0.4rem solid var(--forest);
+}
+
+.writing-card--field-note {
+	padding-block: 1.5rem;
+	border-width: 1px 0 0;
+	background: transparent;
+}
+
+.writing-card__meta {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	color: var(--ink-muted);
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.writing-card--design-essay .writing-card__meta,
+.writing-card--design-essay .writing-card__deck {
+	color: rgb(255 250 240 / 0.68);
+}
+
+.writing-card__title {
+	position: relative;
+	z-index: 1;
+	max-width: 24ch;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: clamp(1.45rem, 3vw, 2.5rem);
+	letter-spacing: -0.035em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.writing-card--design-essay .writing-card__title {
+	font-size: clamp(2rem, 5.5vw, 4.8rem);
+	line-height: 0.95;
+}
+
+.writing-card__title a {
+	text-decoration-thickness: 0.06em;
+	text-decoration-color: transparent;
+}
+
+.writing-card__title a:hover {
+	text-decoration-color: var(--oxide);
+}
+
+.writing-card__deck {
+	position: relative;
+	z-index: 1;
+	max-width: 48rem;
+	margin: 0;
+	color: var(--ink-muted);
+}
+
+.writing-card__relations {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+.writing-card--design-essay .writing-card__topics a,
+.writing-card--design-essay .writing-card__series {
+	border-color: rgb(255 250 240 / 0.25);
+	background: rgb(255 250 240 / 0.07);
+}
+
+.writing-empty,
+.writing-filter-empty {
+	max-width: var(--reading-measure);
+	padding: clamp(1.5rem, 5vw, 3rem);
+	border-left: 0.35rem solid var(--clay);
+	background: rgb(152 111 93 / 0.09);
+}
+
+.writing-empty h2 {
+	margin: 0.4rem 0 0;
+	font-family: var(--font-display);
+	font-size: var(--text-subheading);
+}
+
+.writing-filter-empty[hidden] {
+	display: none;
+}
+
+.archive-header {
+	padding-block: clamp(4rem, 10vw, 7rem);
+}
+
+.archive-header__inner {
+	display: grid;
+	gap: 1rem;
+}
+
+.archive-header__inner > a {
+	width: fit-content;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+	.writing-hero__grid {
+		grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.7fr);
+	}
+
+	.writing-filters {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.writing-filters__status {
+		grid-column: 1 / -1;
+	}
+
+	.writing-group--project-journal .writing-group__items {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.writing-card--field-note {
+		grid-template-columns: minmax(9rem, 0.25fr) minmax(0, 0.75fr);
+	}
+
+	.writing-card--field-note .writing-card__meta,
+	.writing-card--field-note .writing-card__relations {
+		grid-column: 1;
+	}
+
+	.writing-card--field-note .writing-card__title,
+	.writing-card--field-note .writing-card__deck {
+		grid-column: 2;
+	}
+
+	.writing-card--field-note .writing-card__title {
+		grid-row: 1 / span 2;
+	}
+
+	.writing-card--field-note .writing-card__deck {
+		grid-row: 3;
+	}
+}
