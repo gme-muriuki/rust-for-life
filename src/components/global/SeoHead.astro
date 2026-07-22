@@ -1,5 +1,6 @@
 ---
 import { createSeoMetadata, resolveCanonicalUrl } from '../../lib/seo';
+import { socialCardPath } from '../../lib/social/card';
 import { SITE } from '../../lib/site';
 
 interface Props {
@@ -20,6 +21,10 @@ const metadata = createSeoMetadata({
 	site,
 });
 const rssUrl = resolveCanonicalUrl('/rss.xml', site);
+const socialImageUrl = resolveCanonicalUrl(
+	noIndex ? '/social/default.png' : socialCardPath(canonicalPath),
+	site,
+);
 ---
 
 <meta charset="UTF-8" />
@@ -36,6 +41,11 @@ const rssUrl = resolveCanonicalUrl('/rss.xml', site);
 <meta property="og:title" content={metadata.social.title} />
 <meta property="og:description" content={metadata.social.description} />
 <meta property="og:url" content={metadata.social.url} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content={socialImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${metadata.social.title} — social preview`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={socialImageUrl} />
 
 <title>{metadata.title}</title>

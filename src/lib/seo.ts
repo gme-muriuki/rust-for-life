@@ -1,4 +1,4 @@
-import { SITE } from './site';
+import { SITE } from './site.ts';
 
 const DEFAULT_SITE_URL = 'https://portfolio.local/';
 
