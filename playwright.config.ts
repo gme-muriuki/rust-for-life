@@ -28,7 +28,7 @@ export default defineConfig({
 			CONTENT_PREVIEW_DRAFTS: 'true',
 		},
 		url: baseURL,
-		reuseExistingServer: !process.env.CI,
-		timeout: 120_000,
+		reuseExistingServer: false,
+		timeout: 180_000,
 	},
 });

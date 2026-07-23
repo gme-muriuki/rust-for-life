@@ -105,3 +105,20 @@ test('open-source record has no serious automated accessibility violations', asy
 	await page.goto('/projects/open-source/');
 	await expectNoSeriousAccessibilityViolations(page);
 });
+
+test('entrance motion preserves accessible contrast at its initial frame', async ({ page }) => {
+	await page.goto('/projects/open-source/');
+
+	const revealAnimationCount = await page.locator('[data-reveal]').evaluateAll((elements) => {
+		const animations = elements.flatMap((element) => element.getAnimations());
+		for (const animation of animations) {
+			animation.pause();
+			animation.currentTime = 0;
+		}
+		return animations.length;
+	});
+
+	expect(revealAnimationCount).toBeGreaterThan(0);
+	await expect(page.locator('[data-reveal]').first()).toHaveCSS('opacity', '1');
+	await expectNoSeriousAccessibilityViolations(page);
+});

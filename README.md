@@ -39,6 +39,10 @@ pnpm run check:links
 
 The production build is written to `dist/`. Draft writing is excluded unless `CONTENT_PREVIEW_DRAFTS=true` is set explicitly for a local test build.
 
+GitHub Actions runs the same checks for pushes and pull requests. The browser suite covers keyboard use, reduced-motion preferences, no-JavaScript behavior, responsive layouts, and serious or critical Axe accessibility violations. Entrance motion is transform-only so text retains full contrast throughout every animation frame.
+
+Playwright owns a fresh draft-enabled production preview on port `4322`; keep that port free while `pnpm run test:e2e` is running. This prevents a stale local preview from hiding or excluding draft fixtures.
+
 ## Content and contribution data
 
 - Authored pages and writing live under `src/content/`.
