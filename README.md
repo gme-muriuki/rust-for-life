@@ -2,6 +2,8 @@
 
 A static portfolio and publishing system for James Muriuki's Rust work, design reasoning, projects, and verified open-source contributions.
 
+Live site: [rust-for-life.vercel.app](https://rust-for-life.vercel.app)
+
 ## Stack
 
 - Astro with static output
@@ -61,4 +63,4 @@ Copy `.env.example` to `.env` for local overrides. `SITE_URL` controls canonical
 
 ## Deployment
 
-The first production host is Vercel. The application remains host-independent and does not require the Vercel adapter. See [docs/deployment.md](docs/deployment.md) for the deployment contract and launch checklist.
+The production site is deployed on Vercel, with the GitHub repository connected for automatic deployments. The application remains host-independent and does not require the Vercel adapter. See [docs/deployment.md](docs/deployment.md) for the deployment contract and launch checklist.

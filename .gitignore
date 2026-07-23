@@ -30,3 +30,6 @@ Thumbs.db
 
 # editor settings
 .idea/
+
+# local Vercel project metadata
+.vercel/
