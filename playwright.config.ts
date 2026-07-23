@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const baseURL = 'http://127.0.0.1:4322';
+const packageManager = process.env.CI ? 'pnpm' : 'corepack pnpm';
 
 export default defineConfig({
 	testDir: './tests/e2e',
@@ -22,7 +23,7 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		command: 'pnpm run build && pnpm run preview:test',
+		command: `${packageManager} run build && ${packageManager} run preview:test`,
 		env: {
 			CONTENT_PREVIEW_DRAFTS: 'true',
 		},
