@@ -1,0 +1,18 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+	class:list={['borrow-mark', className]}
+	viewBox="0 0 48 48"
+	aria-hidden="true"
+	focusable="false"
+>
+	<path class="borrow-mark__orbit" d="M37.8 35.4A18 18 0 1 1 39 13.9" />
+	<path class="borrow-mark__stem" d="M20 14.5v20M20 21h7.2a6.5 6.5 0 0 1 0 13H20" />
+	<circle class="borrow-mark__accent" cx="39" cy="13.9" r="3.2" />
+</svg>

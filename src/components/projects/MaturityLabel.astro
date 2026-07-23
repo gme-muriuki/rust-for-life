@@ -1,0 +1,19 @@
+---
+import type { ProjectMaturity } from '../../lib/content/types';
+import { getProjectMaturityLanguage } from '../../lib/projects/maturity';
+
+interface Props {
+	maturity: ProjectMaturity;
+}
+
+const { maturity } = Astro.props;
+const language = getProjectMaturityLanguage(maturity);
+---
+
+<div class:list={['maturity-label', `maturity-label--${maturity}`]}>
+	<span class="maturity-label__mark" aria-hidden="true"></span>
+	<span>
+		<strong>{language.label}</strong>
+		<small>{language.description}</small>
+	</span>
+</div>

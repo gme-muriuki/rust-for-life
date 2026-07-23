@@ -1,0 +1,46 @@
+<div class="prose" data-code-enhancer>
+	<slot />
+</div>
+
+<script>
+	const copyLabel = 'Copy code';
+	const copiedLabel = 'Code copied';
+
+	for (const pre of document.querySelectorAll<HTMLElement>('[data-code-enhancer] pre')) {
+		if (pre.dataset.copyEnhanced === 'true') continue;
+
+		const code = pre.querySelector('code');
+		if (!code) continue;
+
+		pre.dataset.copyEnhanced = 'true';
+
+		const wrapper = document.createElement('div');
+		wrapper.className = 'code-block';
+		pre.before(wrapper);
+		wrapper.append(pre);
+
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'code-copy';
+		button.textContent = 'Copy';
+		button.setAttribute('aria-label', copyLabel);
+
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(code.textContent ?? '');
+				button.textContent = 'Copied';
+				button.setAttribute('aria-label', copiedLabel);
+
+				window.setTimeout(() => {
+					button.textContent = 'Copy';
+					button.setAttribute('aria-label', copyLabel);
+				}, 2_000);
+			} catch {
+				button.textContent = 'Copy failed';
+				button.setAttribute('aria-label', 'Copy failed');
+			}
+		});
+
+		wrapper.append(button);
+	}
+</script>

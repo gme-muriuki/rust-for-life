@@ -1,0 +1,12 @@
+---
+interface Props {
+	note: string;
+}
+
+const { note } = Astro.props;
+---
+
+<aside class="revision-note" role="note" aria-label="Revision note">
+	<p class="revision-note__label">Revision note</p>
+	<p>{note}</p>
+</aside>

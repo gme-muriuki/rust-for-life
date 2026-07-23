@@ -1,63 +1,66 @@
-# Astro Starter Kit: Blog
+# James Muriuki — Rust portfolio
 
-```sh
-pnpm create astro@latest -- --template blog
+A static portfolio and publishing system for James Muriuki's Rust work, design reasoning, projects, and verified open-source contributions.
+
+Live site: [rust-for-life.vercel.app](https://rust-for-life.vercel.app)
+
+## Stack
+
+- Astro with static output
+- Tailwind CSS 4 and focused authored CSS
+- Markdown and MDX content collections
+- Vitest, Playwright, and Axe accessibility checks
+- pnpm 10 on Node.js 22
+
+## Local development
+
+```powershell
+corepack enable
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Astro runs the development server in background mode. Manage it with:
 
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```powershell
+pnpm exec astro dev status
+pnpm exec astro dev logs
+pnpm exec astro dev stop
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Verification
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```powershell
+pnpm run check
+pnpm run test:unit
+pnpm run build
+pnpm run test:integration
+pnpm run test:e2e
+pnpm run check:links
+```
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+The production build is written to `dist/`. Draft writing is excluded unless `CONTENT_PREVIEW_DRAFTS=true` is set explicitly for a local test build.
 
-Any static assets, like images, can be placed in the `public/` directory.
+GitHub Actions runs the same checks for pushes and pull requests. The browser suite covers keyboard use, reduced-motion preferences, no-JavaScript behavior, responsive layouts, and serious or critical Axe accessibility violations. Entrance motion is transform-only so text retains full contrast throughout every animation frame.
 
-## 🧞 Commands
+Playwright owns a fresh draft-enabled production preview on port `4322`; keep that port free while `pnpm run test:e2e` is running. This prevents a stale local preview from hiding or excluding draft fixtures.
 
-All commands are run from the root of the project, from a terminal:
+## Content and contribution data
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+- Authored pages and writing live under `src/content/`.
+- Project and contribution context is validated at build time.
+- GitHub pull-request metadata is checked into `src/data/github/pull-requests.json` so deployments remain deterministic and work without credentials.
 
-## 👀 Want to learn more?
+Refresh the contribution cache intentionally, review the diff, and commit it:
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```powershell
+pnpm run sync:github
+```
 
-## Credit
+## Environment
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Copy `.env.example` to `.env` for local overrides. `SITE_URL` controls canonical URLs, RSS, sitemaps, robots metadata, and generated social assets. Analytics stays disabled unless every provider variable is configured.
+
+## Deployment
+
+The production site is deployed on Vercel, with the GitHub repository connected for automatic deployments. The application remains host-independent and does not require the Vercel adapter. See [docs/deployment.md](docs/deployment.md) for the deployment contract and launch checklist.

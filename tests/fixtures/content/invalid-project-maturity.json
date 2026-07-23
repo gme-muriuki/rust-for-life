@@ -1,0 +1,15 @@
+{
+	"id": "quwait",
+	"name": "quwait",
+	"slug": "quwait",
+	"summary": "A reviewed summary.",
+	"question": "What is being investigated?",
+	"maturity": "ship-it",
+	"status": "active",
+	"repository": "https://github.com/gme-muriuki/quwait",
+	"topics": ["rust"],
+	"featured": true,
+	"built": ["A reviewed artifact."],
+	"evidence": ["A reviewed observation."],
+	"openQuestions": ["A remaining question."]
+}

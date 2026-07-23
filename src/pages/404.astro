@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Page not found"
+	description="The requested page is not part of this portfolio. Continue to writing, projects, or the current work."
+	noIndex
+	canonicalPath="/404.html"
+>
+	<section class="not-found" aria-labelledby="not-found-title">
+		<div class="site-shell not-found__grid">
+			<div>
+				<p class="eyebrow">404 / Unresolved path</p>
+				<h1 id="not-found-title">This trail ends here.</h1>
+			</div>
+			<div class="not-found__context">
+				<p>
+					The page may have moved, or the route may be reserved for work that has not been published.
+				</p>
+				<nav aria-label="Continue from the not-found page">
+					<ul>
+						<li><a href="/">Home</a></li>
+						<li><a href="/writing/">Writing</a></li>
+						<li><a href="/projects/">Projects</a></li>
+						<li><a href="/now/">Now</a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.not-found {
+		min-height: 65vh;
+		display: grid;
+		align-items: center;
+		padding-block: clamp(5rem, 14vw, 11rem);
+	}
+
+	.not-found__grid {
+		display: grid;
+		gap: clamp(2.5rem, 8vw, 7rem);
+	}
+
+	.not-found h1 {
+		max-width: 10ch;
+		margin: 0.2em 0 0;
+		font-family: var(--font-display);
+		font-size: var(--text-heading);
+		letter-spacing: -0.05em;
+		line-height: 0.95;
+	}
+
+	.not-found__context > p {
+		max-width: var(--reading-measure);
+		margin: 0;
+		color: var(--ink-muted);
+		font-size: var(--text-subheading);
+		line-height: 1.4;
+	}
+
+	.not-found ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.not-found a {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		padding: 0.7rem 1rem;
+		border: 1px solid var(--rule);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	.not-found a:hover {
+		background: var(--ink);
+		color: var(--paper-bright);
+	}
+
+	@media (min-width: 48rem) {
+		.not-found__grid {
+			grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.72fr);
+			align-items: end;
+		}
+	}
+</style>

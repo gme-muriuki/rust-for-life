@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import WritingList from '../../components/writing/WritingList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { filterWriting, getVisibleWriting } from '../../lib/content/queries';
+import { formatTaxonomyLabel, toTaxonomySlug } from '../../lib/content/taxonomy';
+
+export async function getStaticPaths() {
+	const writing = await getCollection('writing');
+	const includeDrafts = import.meta.env.DEV || process.env.CONTENT_PREVIEW_DRAFTS === 'true';
+	const visibleWriting = getVisibleWriting(writing, { includeDrafts });
+	const topics = new Map<string, string>();
+
+	for (const entry of visibleWriting) {
+		for (const topic of entry.data.topics) topics.set(toTaxonomySlug(topic), topic);
+	}
+
+	return [...topics].map(([slug, topic]) => ({
+		params: { tag: slug },
+		props: { topic, entries: filterWriting(visibleWriting, { topic }) },
+	}));
+}
+
+interface Props {
+	topic: string;
+	entries: CollectionEntry<'writing'>[];
+}
+
+const { topic, entries } = Astro.props;
+const label = formatTaxonomyLabel(topic);
+---
+
+<BaseLayout title={`Writing about ${label}`} description={`Writing filed under ${label}.`}>
+	<header class="archive-header">
+		<div class="site-shell archive-header__inner">
+			<a href="/writing/">Writing index</a>
+			<p class="eyebrow">Topic archive</p>
+			<h1>Writing about {label}</h1>
+			<p>{entries.length} {entries.length === 1 ? 'entry' : 'entries'}, newest first.</p>
+		</div>
+	</header>
+	<div class="writing-library site-shell">
+		<WritingList entries={entries} />
+	</div>
+</BaseLayout>

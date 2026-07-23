@@ -1,0 +1,122 @@
+[
+	{
+		"id": "quwait",
+		"name": "quwait",
+		"slug": "quwait",
+		"summary": "A custom Rust async-runtime study centered on explicit priority queues and configurable worker groups.",
+		"question": "What scheduling behavior emerges when high- and low-priority work use separate queues and configurable workers?",
+		"maturity": "exploration",
+		"status": "active",
+		"repository": "https://github.com/gme-muriuki/quwait",
+		"topics": ["rust", "async", "scheduling"],
+		"featured": true,
+		"built": [
+			"A Rust runtime with separate high- and low-priority task queues.",
+			"Configurable worker groups, task-spawning macros, and a Hyper-backed HTTP connector."
+		],
+		"evidence": [
+			"The repository documents runtime configuration, queue, connector, macro, and runnable example modules.",
+			"The public example demonstrates explicit task priority and joining spawned futures."
+		],
+		"openQuestions": [
+			"How does the scheduler behave under sustained mixed-priority load?",
+			"Which dependencies and I/O boundaries belong in a narrower standalone runtime study?"
+		]
+	},
+	{
+		"id": "syncfoundry",
+		"name": "syncfoundry",
+		"slug": "syncfoundry",
+		"summary": "A low-level concurrency playground for learning how atomics, custom locks, and channels behave under contention.",
+		"question": "When should a hand-rolled lock spin, and when should it park a contending thread?",
+		"maturity": "exploration",
+		"status": "paused",
+		"repository": "https://github.com/gme-muriuki/syncfoundry",
+		"topics": ["rust", "concurrency", "atomics"],
+		"featured": false,
+		"built": [
+			"LockMate, a mutex-like type using AtomicU32, UnsafeCell, and atomic-wait.",
+			"A spin-then-park path, timing demo, and work-in-progress channel experiments."
+		],
+		"evidence": [
+			"The repository includes a multithreaded lock timing demo and a documented wake/wait protocol.",
+			"The README explicitly describes the crate as an experiment rather than a polished library."
+		],
+		"openQuestions": [
+			"What benchmark design would distinguish lock behavior from printing and harness overhead?",
+			"How should the empty condition-variable area and experimental channel evolve, if at all?"
+		]
+	},
+	{
+		"id": "crusty",
+		"name": "crusty",
+		"slug": "crusty",
+		"summary": "A tree-walk interpreter study translating the core Lox pipeline into modular Rust.",
+		"question": "How can tokenization, parsing, lexical scope, and evaluation be expressed cleanly through Rust's ownership model?",
+		"maturity": "complete-study",
+		"status": "paused",
+		"repository": "https://github.com/gme-muriuki/crusty",
+		"topics": ["rust", "interpreters", "language-tooling"],
+		"featured": false,
+		"built": [
+			"A reader, tokenizer, recursive-descent parser, AST, lexical environment, and evaluator.",
+			"Interactive REPL and file-execution paths for the implemented Lox subset."
+		],
+		"evidence": [
+			"The repository separates each interpreter phase into its own module.",
+			"Documented tokenizer tests and sample Lox programs exercise core expressions, control flow, and scope."
+		],
+		"openQuestions": [
+			"How should functions and closures extend the current environment representation?",
+			"Which ownership trade-offs appear when classes and object instances are added?"
+		]
+	},
+	{
+		"id": "arcnet",
+		"name": "arcnet",
+		"slug": "arcnet",
+		"summary": "A Rust workspace exploring typed value transfer through a UTXO chain, node network, terminal wallet, and miner.",
+		"question": "How can transaction, storage, and network boundaries stay explicit in a small distributed-ledger experiment?",
+		"maturity": "exploration",
+		"status": "paused",
+		"repository": "https://github.com/gme-muriuki/arcnet",
+		"topics": ["rust", "distributed-systems", "cryptography"],
+		"featured": false,
+		"built": [
+			"A workspace split into core library, node, terminal wallet, and miner packages.",
+			"UTXO transaction types, ECDSA signing, CBOR persistence, and a documented peer message protocol."
+		],
+		"evidence": [
+			"The repository documents runnable local-node, wallet, and miner commands.",
+			"The message inventory covers discovery, synchronization, transaction broadcast, and block-template exchange."
+		],
+		"openQuestions": [
+			"Which security and consensus assumptions must be made explicit before any reliability claim?",
+			"The repository summary and README frame the experiment differently; which scope should be canonical?"
+		]
+	},
+	{
+		"id": "blackspire",
+		"name": "Blackspire",
+		"slug": "blackspire",
+		"summary": "A turn-based Rust roguelike study using ECS systems, procedural maps, and terminal rendering.",
+		"question": "How can ECS systems and an explicit turn-state machine keep a procedural roguelike loop understandable?",
+		"maturity": "complete-study",
+		"status": "paused",
+		"repository": "https://github.com/gme-muriuki/Blackspire",
+		"topics": ["rust", "game-systems", "ecs"],
+		"featured": false,
+		"built": [
+			"A terminal-rendered game loop with combat, field of view, inventory, items, enemies, and level progression.",
+			"Rooms, cellular automata, and drunkard's-walk map generators organized around Legion ECS systems."
+		],
+		"evidence": [
+			"The repository documents the complete MVP loop and the systems and map-builder modules behind it.",
+			"Resource templates and terminal assets are checked in alongside build and run instructions."
+		],
+		"openQuestions": [
+			"How should save/load preserve ECS state and procedural context?",
+			"Licensing remains unresolved; the repository currently states that it is unlicensed."
+		]
+	}
+]

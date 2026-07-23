@@ -1,0 +1,29 @@
+[
+	{
+		"id": "series-two",
+		"data": {
+			"status": "published",
+			"publishedAt": "2026-07-22",
+			"series": "borrow-checker",
+			"seriesOrder": 2
+		}
+	},
+	{
+		"id": "other-series",
+		"data": {
+			"status": "published",
+			"publishedAt": "2026-07-23",
+			"series": "runtime-notes",
+			"seriesOrder": 1
+		}
+	},
+	{
+		"id": "series-one",
+		"data": {
+			"status": "published",
+			"publishedAt": "2026-07-21",
+			"series": "borrow-checker",
+			"seriesOrder": 1
+		}
+	}
+]

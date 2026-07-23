@@ -1,0 +1,12 @@
+{
+	"writing": {
+		"id": "quwait-notes",
+		"data": { "project": "quwait" }
+	},
+	"projects": [
+		{
+			"id": "quwait",
+			"data": { "slug": "quwait", "name": "quwait" }
+		}
+	]
+}

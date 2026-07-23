@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatTaxonomyLabel, toTaxonomySlug } from '../../lib/content/taxonomy';
+
+interface Props {
+	entry: CollectionEntry<'writing'>;
+	headingLevel?: 2 | 3;
+}
+
+const { entry, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+const kindLabels = {
+	'design-essay': 'Design essay',
+	'project-journal': 'Project journal',
+	'field-note': 'Field note',
+};
+const publishedAt = entry.data.publishedAt;
+const topics = entry.data.topics.map((topic) => ({ label: topic, slug: toTaxonomySlug(topic) }));
+---
+
+<article
+	class:list={['writing-card', `writing-card--${entry.data.kind}`]}
+	data-writing-item
+	data-kind={entry.data.kind}
+	data-topics={entry.data.topics.map((topic) => topic.toLowerCase()).join('|')}
+	data-project={entry.data.project?.toLowerCase()}
+	data-series={entry.data.series?.toLowerCase()}
+>
+	<div class="writing-card__meta">
+		<span>{kindLabels[entry.data.kind]}</span>
+		{
+			publishedAt && (
+				<time datetime={publishedAt.toISOString().slice(0, 10)}>
+					{publishedAt.toLocaleDateString('en', {
+						month: 'short',
+						day: 'numeric',
+						year: 'numeric',
+					})}
+				</time>
+			)
+		}
+	</div>
+
+	<Heading class="writing-card__title">
+		<a href={`/writing/${entry.id}/`}>{entry.data.title}</a>
+	</Heading>
+
+	{entry.data.description && <p class="writing-card__deck">{entry.data.description}</p>}
+
+	<div class="writing-card__relations">
+		<ul class="writing-card__topics" aria-label="Topics">
+			{
+				topics.map((topic) => (
+					<li>
+						<a href={`/tags/${topic.slug}/`}>{topic.label}</a>
+					</li>
+				))
+			}
+		</ul>
+
+		{
+			entry.data.series && (
+				<a class="writing-card__series" href={`/series/${toTaxonomySlug(entry.data.series)}/`}>
+					Series: {formatTaxonomyLabel(entry.data.series)}
+				</a>
+			)
+		}
+	</div>
+</article>

@@ -1,0 +1,38 @@
+[
+	{
+		"id": "draft-newest",
+		"data": {
+			"title": "Draft newest",
+			"description": "Not public.",
+			"publishedAt": "2026-07-23",
+			"status": "draft",
+			"kind": "field-note",
+			"topics": ["rust"],
+			"featured": false
+		}
+	},
+	{
+		"id": "published-older",
+		"data": {
+			"title": "Published older",
+			"description": "Public and older.",
+			"publishedAt": "2026-07-20",
+			"status": "published",
+			"kind": "design-essay",
+			"topics": ["design", "rust"],
+			"featured": false
+		}
+	},
+	{
+		"id": "published-newer",
+		"data": {
+			"title": "Published newer",
+			"description": "Public and newer.",
+			"publishedAt": "2026-07-22",
+			"status": "published",
+			"kind": "project-journal",
+			"topics": ["rust"],
+			"featured": true
+		}
+	}
+]

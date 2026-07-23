@@ -1,10 +1,12 @@
 # build output
 dist/
+
 # generated types
 .astro/
 
 # dependencies
 node_modules/
+.pnpm-store/
 
 # logs
 npm-debug.log*
@@ -12,13 +14,22 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# test output
+coverage/
+playwright-report/
+test-results/
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# operating system files
 .DS_Store
+Thumbs.db
 
-# jetbrains setting folder
+# editor settings
 .idea/
+
+# local Vercel project metadata
+.vercel/

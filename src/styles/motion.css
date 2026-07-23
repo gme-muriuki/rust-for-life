@@ -1,0 +1,53 @@
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes settle-in {
+		from {
+			transform: translateY(0.75rem);
+		}
+
+		to {
+			transform: translateY(0);
+		}
+	}
+
+	[data-reveal] {
+		animation: settle-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	[data-reveal="2"] {
+		animation-delay: 100ms;
+	}
+
+	[data-reveal="3"] {
+		animation-delay: 180ms;
+	}
+
+	.primary-navigation__link,
+	.text-link,
+	.editorial-card,
+	.borrow-mark__orbit {
+		transition:
+			color 180ms ease,
+			background-color 180ms ease,
+			border-color 180ms ease,
+			transform 180ms ease,
+			stroke-dashoffset 260ms ease;
+	}
+
+	.site-identity:hover .borrow-mark__orbit {
+		stroke-dashoffset: -5;
+	}
+
+	.editorial-card:hover {
+		transform: translateY(-0.2rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation: none !important;
+		transition: none !important;
+	}
+}

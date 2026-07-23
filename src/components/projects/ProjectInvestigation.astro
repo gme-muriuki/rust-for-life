@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import MaturityLabel from './MaturityLabel.astro';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+	relatedWriting: CollectionEntry<'writing'>[];
+	index: number;
+}
+
+const { project, relatedWriting, index } = Astro.props;
+const statusLabels = { active: 'Active', paused: 'Paused', archived: 'Archived' };
+---
+
+<article
+	id={project.data.slug}
+	class:list={['project-investigation', { 'project-investigation--featured': project.data.featured }]}
+	data-project={project.data.slug.toLowerCase()}
+>
+	<header class="project-investigation__header">
+		<p class="project-investigation__index">{String(index).padStart(2, '0')} / Investigation</p>
+		<div class="project-investigation__heading">
+			<div>
+				<h2>{project.data.name}</h2>
+				<p>{project.data.summary}</p>
+			</div>
+			<div class="project-investigation__state">
+				<p class:list={['project-status', `project-status--${project.data.status}`]}>
+					{statusLabels[project.data.status]}
+				</p>
+				<MaturityLabel maturity={project.data.maturity} />
+			</div>
+		</div>
+	</header>
+
+	<div class="project-investigation__question">
+		<h3>Question</h3>
+		<p>{project.data.question}</p>
+	</div>
+
+	<div class="project-investigation__record">
+		<section>
+			<h3>Built</h3>
+			<ul>
+				{project.data.built.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+		<section>
+			<h3>Evidence</h3>
+			<ul>
+				{project.data.evidence.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+		<section>
+			<h3>Open questions</h3>
+			<ul>
+				{project.data.openQuestions.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+		<section>
+			<h3>Related writing</h3>
+			{
+				relatedWriting.length > 0 ? (
+					<ul>
+						{relatedWriting.map((entry) => (
+							<li>
+								<a href={`/writing/${entry.id}/`}>{entry.data.title}</a>
+							</li>
+						))}
+					</ul>
+				) : (
+					<p>No reviewed related writing is public yet.</p>
+				)
+			}
+		</section>
+	</div>
+
+	<footer class="project-investigation__footer">
+		<ul aria-label={`${project.data.name} topics`}>
+			{project.data.topics.map((topic) => <li>{topic}</li>)}
+		</ul>
+		<a href={project.data.repository} target="_blank" rel="noreferrer">
+			View {project.data.name} source <span aria-hidden="true">↗</span>
+		</a>
+	</footer>
+</article>

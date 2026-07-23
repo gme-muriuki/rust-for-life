@@ -1,0 +1,14 @@
+{
+	"writing": [
+		{
+			"id": "orphaned-essay",
+			"data": { "project": "missing-project" }
+		}
+	],
+	"projects": [
+		{
+			"id": "quwait",
+			"data": { "slug": "quwait" }
+		}
+	]
+}

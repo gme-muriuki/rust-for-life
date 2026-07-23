@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectInvestigation from '../../components/projects/ProjectInvestigation.astro';
+import ProjectSwitcher from '../../components/projects/ProjectSwitcher.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getVisibleWriting } from '../../lib/content/queries';
+import { validateContentModel } from '../../lib/content/relationships';
+import { getOrderedProjects } from '../../lib/projects/queries';
+
+const [projects, writing] = await Promise.all([getCollection('projects'), getCollection('writing')]);
+validateContentModel({ projects, writing });
+const includeDrafts = import.meta.env.DEV || process.env.CONTENT_PREVIEW_DRAFTS === 'true';
+const visibleWriting = getVisibleWriting(writing, { includeDrafts });
+const orderedProjects = getOrderedProjects(projects);
+---
+
+<BaseLayout
+	title="Projects"
+	description="Personal Rust projects presented through their questions, artifacts, evidence, and open boundaries."
+>
+	<header class="projects-hero">
+		<div class="site-shell projects-hero__grid">
+			<div>
+				<p class="eyebrow">Personal work / evidence first</p>
+				<h1>Projects as investigations</h1>
+			</div>
+			<p>
+				Each record begins with a technical question and ends with what remains unresolved. Maturity
+				is descriptive, never a shortcut for guarantees.
+			</p>
+		</div>
+	</header>
+
+	<div class="site-shell projects-index">
+		<ProjectSwitcher />
+		<div class="projects-index__list">
+			{
+				orderedProjects.map((project, index) => (
+					<ProjectInvestigation
+						project={project}
+						index={index + 1}
+						relatedWriting={visibleWriting.filter(({ data }) => data.project === project.data.slug)}
+					/>
+				))
+			}
+		</div>
+	</div>
+</BaseLayout>

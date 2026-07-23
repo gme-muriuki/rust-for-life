@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import WritingList from '../../components/writing/WritingList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSeriesWriting } from '../../lib/content/queries';
+import { formatTaxonomyLabel, toTaxonomySlug } from '../../lib/content/taxonomy';
+
+export async function getStaticPaths() {
+	const writing = await getCollection('writing');
+	const includeDrafts = import.meta.env.DEV || process.env.CONTENT_PREVIEW_DRAFTS === 'true';
+	const seriesNames = new Map<string, string>();
+
+	for (const entry of writing) {
+		if (entry.data.series && (includeDrafts || entry.data.status === 'published')) {
+			seriesNames.set(toTaxonomySlug(entry.data.series), entry.data.series);
+		}
+	}
+
+	return [...seriesNames].map(([slug, series]) => ({
+		params: { series: slug },
+		props: { series, entries: getSeriesWriting(writing, series, { includeDrafts }) },
+	}));
+}
+
+interface Props {
+	series: string;
+	entries: CollectionEntry<'writing'>[];
+}
+
+const { series, entries } = Astro.props;
+const label = formatTaxonomyLabel(series);
+---
+
+<BaseLayout title={label} description={`An ordered writing series: ${label}.`}>
+	<header class="archive-header archive-header--series">
+		<div class="site-shell archive-header__inner">
+			<a href="/writing/">Writing index</a>
+			<p class="eyebrow">Ordered series</p>
+			<h1>{label}</h1>
+			<p>{entries.length} connected {entries.length === 1 ? 'entry' : 'entries'}.</p>
+		</div>
+	</header>
+	<div class="writing-library site-shell">
+		<WritingList entries={entries} grouped={false} />
+	</div>
+</BaseLayout>

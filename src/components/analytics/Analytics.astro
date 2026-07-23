@@ -1,0 +1,16 @@
+---
+const provider = import.meta.env.PUBLIC_ANALYTICS_PROVIDER?.trim();
+const scriptUrl = import.meta.env.PUBLIC_ANALYTICS_SCRIPT_URL?.trim();
+const siteId = import.meta.env.PUBLIC_ANALYTICS_SITE_ID?.trim();
+const enabled = import.meta.env.PROD && provider === 'plausible' && Boolean(scriptUrl);
+const configuration = enabled
+	? JSON.stringify({ provider, scriptUrl, siteId: siteId || undefined }).replaceAll('<', '\\u003c')
+	: undefined;
+---
+
+{configuration && <script is:inline type="application/json" data-analytics-config set:html={configuration} />}
+
+<script>
+	import { initializeAnalytics } from '../../scripts/analytics';
+	initializeAnalytics();
+</script>

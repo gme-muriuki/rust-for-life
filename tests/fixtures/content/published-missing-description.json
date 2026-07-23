@@ -1,0 +1,9 @@
+{
+	"title": "A reviewed design essay",
+	"description": "",
+	"publishedAt": "2026-07-21",
+	"status": "published",
+	"kind": "design-essay",
+	"topics": ["rust"],
+	"featured": false
+}

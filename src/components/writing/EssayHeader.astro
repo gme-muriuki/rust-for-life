@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	entry: CollectionEntry<'writing'>;
+}
+
+const { entry } = Astro.props;
+const { title, description, kind, publishedAt } = entry.data;
+const kindLabels = {
+	'field-note': 'Field note',
+	'project-journal': 'Project journal',
+	'design-essay': 'Design essay',
+} as const;
+const dateTime = publishedAt?.toISOString().slice(0, 10);
+const displayDate = publishedAt
+	? new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(publishedAt)
+	: undefined;
+---
+
+<header class="essay-header">
+	<div class="essay-header__meta">
+		<span>{kindLabels[kind]}</span>
+		{
+			displayDate && dateTime && (
+				<>
+					<span aria-hidden="true">/</span>
+					<time datetime={dateTime}>{displayDate}</time>
+				</>
+			)
+		}
+	</div>
+	<h1>{title}</h1>
+	{description && <p class="essay-header__deck">{description}</p>}
+</header>

@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	src?: ImageMetadata;
+	alt?: string;
+	caption?: string | null;
+	variant?: 'editorial' | 'home';
+	loading?: 'eager' | 'lazy';
+}
+
+const {
+	src,
+	alt = 'James Muriuki standing in a sunlit atrium',
+	caption = src ? 'James Muriuki' : 'Illustrated identity placeholder; portrait pending sign-off',
+	variant = 'editorial',
+	loading = 'eager',
+} = Astro.props;
+
+const sizes = variant === 'home' ? '(min-width: 768px) 352px, 272px' : '(min-width: 768px) 544px, 100vw';
+---
+
+<figure
+	class:list={['portrait-frame', `portrait-frame--${variant}`]}
+	data-portrait-mode={src ? 'image' : 'illustration'}
+>
+	{
+		src ? (
+			<Image
+				src={src}
+				alt={alt}
+				widths={[272, 352, 544, 816]}
+				sizes={sizes}
+				format="webp"
+				quality={84}
+				loading={loading}
+				decoding="async"
+			/>
+		) : (
+			<div
+				class="portrait-frame__fallback"
+				role="img"
+				aria-label="Illustrated JM monogram for James Muriuki"
+			>
+				<svg viewBox="0 0 480 600" aria-hidden="true" focusable="false">
+					<circle cx="312" cy="236" r="176" />
+					<circle cx="174" cy="374" r="214" />
+					<path d="M98 92v286c0 81 49 130 126 130 70 0 118-38 131-104" />
+					<path d="M232 180v248m0-104 76-144 74 144v104" />
+				</svg>
+				<span>JM</span>
+			</div>
+		)
+	}
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>

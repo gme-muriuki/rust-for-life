@@ -1,0 +1,8 @@
+{
+	"title": "A reviewed design essay",
+	"description": "A concise description.",
+	"status": "published",
+	"kind": "design-essay",
+	"topics": ["rust"],
+	"featured": false
+}

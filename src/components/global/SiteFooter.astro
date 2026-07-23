@@ -1,0 +1,23 @@
+---
+import BorrowMark from '../brand/BorrowMark.astro';
+import { SITE } from '../../lib/site';
+---
+
+<footer class="site-footer">
+	<div class="site-shell site-footer__inner">
+		<div class="site-footer__signature">
+			<BorrowMark class="site-footer__mark" />
+			<p>
+				<span>{SITE.name}</span>
+				Rust systems, open questions, and work explained in public.
+			</p>
+		</div>
+
+		<nav aria-label="Utility navigation">
+			<ul class="site-footer__links">
+				<li><a href={SITE.githubUrl}>GitHub <span aria-hidden="true">↗</span></a></li>
+				<li><a href="/rss.xml">RSS</a></li>
+			</ul>
+		</nav>
+	</div>
+</footer>

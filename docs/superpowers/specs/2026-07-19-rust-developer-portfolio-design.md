@@ -365,6 +365,10 @@ Each unit has one responsibility and receives validated data. Components do not 
 
 Hosting remains provider-independent because the output is static. The implementation plan may select a deployment provider based on preview deployments, custom-domain support, and analytics integration without changing application architecture.
 
+### 7.4 First-launch hosting decision
+
+Vercel was approved as the first production host on 2026-07-23. It receives the standard static Astro `dist/` output through GitHub integration and does not require a Vercel adapter. Preview deployments are created from working branches, while `main` is the production branch. This choice does not enable Vercel Analytics or make the content, image, routing, or build architecture provider-specific.
+
 ## 8. Failure behavior
 
 ### 8.1 GitHub synchronization

@@ -1,0 +1,51 @@
+---
+import { createSeoMetadata, resolveCanonicalUrl } from '../../lib/seo';
+import { socialCardPath } from '../../lib/social/card';
+import { SITE } from '../../lib/site';
+
+interface Props {
+	title?: string;
+	description?: string;
+	type?: 'website' | 'article';
+	noIndex?: boolean;
+	canonicalPath?: string;
+}
+
+const { title, description, type, noIndex = false, canonicalPath = Astro.url.pathname } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const metadata = createSeoMetadata({
+	title,
+	description,
+	type,
+	pathname: canonicalPath,
+	site,
+});
+const rssUrl = resolveCanonicalUrl('/rss.xml', site);
+const socialImageUrl = resolveCanonicalUrl(
+	noIndex ? '/social/default.png' : socialCardPath(canonicalPath),
+	site,
+);
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<meta name="description" content={metadata.description} />
+<meta name="theme-color" content="#f4eee1" />
+{noIndex && <meta name="robots" content="noindex, follow" />}
+<link rel="canonical" href={metadata.canonicalUrl} />
+<link rel="alternate" type="application/rss+xml" title={`${SITE.name} writing`} href={rssUrl} />
+
+<meta property="og:type" content={metadata.social.type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={metadata.social.title} />
+<meta property="og:description" content={metadata.social.description} />
+<meta property="og:url" content={metadata.social.url} />
+<meta property="og:image" content={socialImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${metadata.social.title} — social preview`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={socialImageUrl} />
+
+<title>{metadata.title}</title>

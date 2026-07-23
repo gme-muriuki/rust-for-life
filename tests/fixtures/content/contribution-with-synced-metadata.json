@@ -1,0 +1,10 @@
+{
+	"id": "symposium",
+	"repository": "tokio-rs/symposium",
+	"role": "Contributor",
+	"summary": "Reviewed repository context.",
+	"topics": ["rust"],
+	"startedAt": "2025-01-01",
+	"featuredPullRequests": [42],
+	"verifiedAt": "2026-07-21"
+}
